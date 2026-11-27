@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="490" viewBox="0 0 1120 490" role="img" aria-labelledby="title desc">
+  <title id="title">株式分割による価格調整</title>
+  <desc id="desc">1株を2株に分割する。調整前の終値は分割前日1,000円、分割当日500円。分割前日の価格を半分に換算し、分割後の1株に基準をそろえると、分割調整後の終値は両日とも500円になる。分割以外の値動きや配当はないと仮定する。</desc>
+  <rect width="1120" height="490" rx="14" fill="white"/>
+  <g font-family="Hiragino Sans, Yu Gothic, Noto Sans JP, sans-serif" fill="#20343a">
+    <text x="560" y="43" text-anchor="middle" font-size="28" font-weight="700">株式分割による価格調整</text>
+    <text x="560" y="80" text-anchor="middle" font-size="21" fill="#61757a">1株 → 2株への分割（分割以外の値動き・配当はないと仮定）</text>
+    <rect x="50" y="112" width="1020" height="230" rx="8" fill="#f5f8f8" stroke="#cbd8da" stroke-width="2"/>
+    <path d="M51 173 H1069 M51 258 H1069 M320 113 V341 M675 113 V341" fill="none" stroke="#cbd8da" stroke-width="2"/>
+    <rect x="676" y="174" width="393" height="83" fill="#e7f4f1"/>
+    <rect x="676" y="259" width="393" height="82" fill="#e7f4f1"/>
+    <g text-anchor="middle" font-size="23" font-weight="700">
+      <text x="185" y="152">時点</text>
+      <text x="498" y="152">調整前の終値</text>
+      <text x="872" y="152" fill="#007c73">分割調整後の終値</text>
+    </g>
+    <g text-anchor="middle" font-size="26">
+      <text x="185" y="222">分割前日</text>
+      <text x="498" y="222">1,000円</text>
+      <text x="872" y="212" font-weight="700" fill="#007c73">500円</text>
+      <text x="872" y="242" font-size="19" fill="#007c73">1,000円 ÷ 2</text>
+      <text x="185" y="310">分割当日</text>
+      <text x="498" y="310">500円</text>
+      <text x="872" y="310" font-weight="700" fill="#007c73">500円</text>
+    </g>
+    <text x="560" y="394" text-anchor="middle" font-size="24" font-weight="700" fill="#007c73">分割前の価格を半分に換算し、分割後の1株を基準にそろえる。</text>
+    <text x="560" y="437" text-anchor="middle" font-size="22">見かけの価格下落を取り除く。保有価値は1,000円のまま。</text>
+  </g>
+</svg>

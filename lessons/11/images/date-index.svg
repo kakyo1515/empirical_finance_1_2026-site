@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
+  <title id="title">行番号と日付インデックス</title>
+  <desc id="desc">左は行番号を持つデータフレーム。右は同じ数値データに日付を対応させたxts。a列は1、2、3、b列は10、20、30。日付は2000年1月1日、2日、3日であり、本文のコードと一致する。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#007c73"/></marker>
+  </defs>
+  <rect width="1120" height="420" rx="14" fill="white"/>
+  <g font-family="Hiragino Sans, Yu Gothic, Noto Sans JP, sans-serif" fill="#20343a">
+    <text x="560" y="42" text-anchor="middle" font-size="28" font-weight="700">数値データに日付を対応させる</text>
+    <text x="240" y="93" text-anchor="middle" font-size="23" font-weight="700">data.frame</text>
+    <text x="865" y="93" text-anchor="middle" font-size="23" font-weight="700" fill="#007c73">xts</text>
+    <rect x="35" y="116" width="410" height="228" rx="6" fill="#f5f8f8" stroke="#cbd8da" stroke-width="2"/>
+    <rect x="655" y="116" width="430" height="228" rx="6" fill="#f5f8f8" stroke="#cbd8da" stroke-width="2"/>
+    <rect x="656" y="174" width="214" height="169" fill="#e7f4f1"/>
+    <path d="M36 173 H444 M36 230 H444 M36 287 H444 M235 117 V343 M340 117 V343 M656 173 H1084 M656 230 H1084 M656 287 H1084 M870 117 V343 M978 117 V343" fill="none" stroke="#cbd8da" stroke-width="2"/>
+    <g text-anchor="middle" font-size="21" font-weight="700">
+      <text x="135" y="153">行番号</text>
+      <text x="287" y="153">a</text>
+      <text x="392" y="153">b</text>
+      <text x="762" y="153" fill="#007c73">日付インデックス</text>
+      <text x="924" y="153">a</text>
+      <text x="1032" y="153">b</text>
+    </g>
+    <g text-anchor="middle" font-size="24">
+      <text x="135" y="211">1</text><text x="287" y="211">1</text><text x="392" y="211">10</text>
+      <text x="135" y="268">2</text><text x="287" y="268">2</text><text x="392" y="268">20</text>
+      <text x="135" y="325">3</text><text x="287" y="325">3</text><text x="392" y="325">30</text>
+      <text x="762" y="211" fill="#007c73">2000-01-01</text><text x="924" y="211">1</text><text x="1032" y="211">10</text>
+      <text x="762" y="268" fill="#007c73">2000-01-02</text><text x="924" y="268">2</text><text x="1032" y="268">20</text>
+      <text x="762" y="325" fill="#007c73">2000-01-03</text><text x="924" y="325">3</text><text x="1032" y="325">30</text>
+    </g>
+    <path d="M475 236 H618" fill="none" stroke="#007c73" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="548" y="212" text-anchor="middle" font-size="20" fill="#007c73">日付を対応</text>
+    <text x="560" y="391" text-anchor="middle" font-size="23">xts(sample_data, order.by = dates)</text>
+  </g>
+</svg>

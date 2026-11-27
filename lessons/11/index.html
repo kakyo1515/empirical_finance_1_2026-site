@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>第11回：株式データ分析 I – 応用ファイナンス1</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../lessons/10/index.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37294f0e61b532b0f7ebd5ccc0471b30.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-2ca91016776c58decb83f80a962514dd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../lessons/11/index.html">第11回：株式データ分析 I</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">応用ファイナンス1</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="サーチ"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ガイダンス</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/01/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第1回：Rの基本操作 I</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第2回：Rの基本操作 II</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/03/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第3回：Rの基本操作 III</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第4回：Rの基本操作 IV</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/05/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第5回：Rの基本操作：演習</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/06/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第6回：tidyverse流による財務・株式データ分析</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/07/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第7回：財務データ分析 I</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/08/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第8回：財務データ分析 II</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/09/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第9回：休講</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/10/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第10回：財務データ分析 III</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/11/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">第11回：株式データ分析 I</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul>
+  <li><a href="#到達目標" id="toc-到達目標" class="nav-link active" data-scroll-target="#到達目標">到達目標</a></li>
+  <li><a href="#作業の準備" id="toc-作業の準備" class="nav-link" data-scroll-target="#作業の準備">作業の準備</a></li>
+  <li><a href="#chapter-1株式データの入手" id="toc-chapter-1株式データの入手" class="nav-link" data-scroll-target="#chapter-1株式データの入手">Chapter 1｜株式データの入手</a>
+  <ul class="collapse">
+  <li><a href="#quantmodパッケージ" id="toc-quantmodパッケージ" class="nav-link" data-scroll-target="#quantmodパッケージ">1. quantmodパッケージ</a></li>
+  <li><a href="#データ提供元と銘柄コード" id="toc-データ提供元と銘柄コード" class="nav-link" data-scroll-target="#データ提供元と銘柄コード">2. データ提供元と銘柄コード</a></li>
+  <li><a href="#期間を指定した株価の取得" id="toc-期間を指定した株価の取得" class="nav-link" data-scroll-target="#期間を指定した株価の取得">3. 期間を指定した株価の取得</a></li>
+  </ul></li>
+  <li><a href="#chapter-2株価の項目と調整後終値" id="toc-chapter-2株価の項目と調整後終値" class="nav-link" data-scroll-target="#chapter-2株価の項目と調整後終値">Chapter 2｜株価の項目と調整後終値</a>
+  <ul class="collapse">
+  <li><a href="#株価データの構成" id="toc-株価データの構成" class="nav-link" data-scroll-target="#株価データの構成">1. 株価データの構成</a></li>
+  <li><a href="#価格の調整" id="toc-価格の調整" class="nav-link" data-scroll-target="#価格の調整">2. 価格の調整</a></li>
+  </ul></li>
+  <li><a href="#chapter-3時系列データの処理と可視化" id="toc-chapter-3時系列データの処理と可視化" class="nav-link" data-scroll-target="#chapter-3時系列データの処理と可視化">Chapter 3｜時系列データの処理と可視化</a>
+  <ul class="collapse">
+  <li><a href="#xts型と日付インデックス" id="toc-xts型と日付インデックス" class="nav-link" data-scroll-target="#xts型と日付インデックス">1. xts型と日付インデックス</a></li>
+  <li><a href="#xtsオブジェクトの作成と抽出" id="toc-xtsオブジェクトの作成と抽出" class="nav-link" data-scroll-target="#xtsオブジェクトの作成と抽出">2. xtsオブジェクトの作成と抽出</a></li>
+  <li><a href="#データフレームへの変換と作図" id="toc-データフレームへの変換と作図" class="nav-link" data-scroll-target="#データフレームへの変換と作図">3. データフレームへの変換と作図</a></li>
+  <li><a href="#図とデータの保存" id="toc-図とデータの保存" class="nav-link" data-scroll-target="#図とデータの保存">4. 図とデータの保存</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">第11回：株式データ分析 I</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="到達目標" class="level2">
+<h2 class="anchored" data-anchor-id="到達目標">到達目標</h2>
+<ul>
+<li>株価データの基本的な項目と、利用上の留意点を説明できる。</li>
+<li>Rを用いて株価データを取得し、時系列データとして扱える。</li>
+<li>株価の推移を可視化し、その特徴を読み取れる。</li>
+</ul>
+</section>
+<section id="作業の準備" class="level2">
+<h2 class="anchored" data-anchor-id="作業の準備">作業の準備</h2>
+<ol type="1">
+<li><code>empirical_finance.Rproj</code>を開く。</li>
+<li><strong>File → New File → R Script</strong>からRスクリプトを新規作成し、<code>script/lesson11.R</code>として保存する。作成済みの場合は、そのファイルを開く。</li>
+<li><code>data</code>と<code>output</code>フォルダを確認し、なければ作成する。通信障害時の実習用に、LETUSから<code>nintendo-2001-2019.rds</code>と<code>mercari-2019-2023.rds</code>をダウンロードし、<code>data</code>フォルダに保存する。</li>
+</ol>
+<p>以下のコードをRスクリプトに順に記述する。第7・8・10回では企業の財務数値を扱ったが、ここでは市場で取引される株価と出来高を扱う。銘柄、期間、市場、通貨をそろえたうえで、日付に沿った変化を調べる。</p>
+</section>
+<section id="chapter-1株式データの入手" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-1株式データの入手">Chapter 1｜株式データの入手</h2>
+<section id="quantmodパッケージ" class="level3">
+<h3 class="anchored" data-anchor-id="quantmodパッケージ">1. quantmodパッケージ</h3>
+<p><strong>quantmod</strong>は、金融データの取得、加工、作図などに使うパッケージである。<code>getSymbols()</code>によるデータ取得、始値・高値・安値・終値の処理、ローソク足の描画、移動平均などの計算に対応している。ここでは取得と時系列処理を中心に使う。</p>
+<p>未導入の場合は、Consoleで次のコードを一度実行する。</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"quantmod"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Rスクリプトでは、quantmodと第6回から使っているtidyverseを読み込む。Projectのオブジェクトが復元されても、パッケージは読み込む必要がある。</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(quantmod)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="データ提供元と銘柄コード" class="level3">
+<h3 class="anchored" data-anchor-id="データ提供元と銘柄コード">2. データ提供元と銘柄コード</h3>
+<p><code>getSymbols()</code>は、<code>src</code>で指定した提供元からデータを取得する。代表的な取得先は次のとおりである。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><code>src</code></th>
+<th>主な対象</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>"yahoo"</code></td>
+<td>Yahoo Financeの株価、株価指数、ETFなど</td>
+</tr>
+<tr class="even">
+<td><code>"FRED"</code></td>
+<td>金利、物価などの経済時系列</td>
+</tr>
+<tr class="odd">
+<td><code>"oanda"</code></td>
+<td>為替レート</td>
+</tr>
+</tbody>
+</table>
+<p>ここでは<a href="https://finance.yahoo.com/">Yahoo Finance</a>を使う。企業名や指数名を検索し、表示された<strong>銘柄コード（ティッカー）</strong>を確認する。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/yahoo-markets.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%" alt="Yahoo Financeで扱われる主な市場データの画面例"></p>
+</figure>
+</div>
+<p>例えば任天堂の東京市場の株価は<code>"7974.T"</code>、Appleは<code>"AAPL"</code>、日経平均株価は<code>"^N225"</code>である。日本の証券コード<code>7974</code>と、Yahoo Financeで市場を含めて指定する<code>7974.T</code>は区別する。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/yahoo-symbol-search.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:85.0%" alt="Nintendoの検索結果。7974.Tのほか、別市場の証券コードも表示される"></p>
+</figure>
+</div>
+<p>同じ企業名でも、取引所、通貨、証券の種類が異なる候補が表示される。例えば<code>NTDOY</code>は米国で取引される任天堂のADR（米国預託証券）であり、東京市場の株式と同一の価格系列ではない。検索結果の先頭をそのまま選ばず、分析したい市場に対応するコードを使う。</p>
+</section>
+<section id="期間を指定した株価の取得" class="level3">
+<h3 class="anchored" data-anchor-id="期間を指定した株価の取得">3. 期間を指定した株価の取得</h3>
+<p>株価を取得するときは、銘柄に加えて開始日と終了日を指定し、分析に必要な期間のデータを取り出せる。</p>
+<p>2001年から2019年末までの任天堂の株価を取得する。<code>auto.assign = FALSE</code>とすると、取得結果を自分で付けたオブジェクト名に代入できる。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>nintendo_data <span class="ot">&lt;-</span> <span class="fu">getSymbols</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Symbols =</span> <span class="st">"7974.T"</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">src =</span> <span class="st">"yahoo"</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">from =</span> <span class="st">"2001-01-01"</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">to =</span> <span class="st">"2020-01-01"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">auto.assign =</span> <span class="cn">FALSE</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>引数</th>
+<th>指定内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Symbols</code></td>
+<td>取得する銘柄コード</td>
+</tr>
+<tr class="even">
+<td><code>src</code></td>
+<td>データの提供元</td>
+</tr>
+<tr class="odd">
+<td><code>from</code>、<code>to</code></td>
+<td>取得期間の開始日・終了境界</td>
+</tr>
+<tr class="even">
+<td><code>auto.assign</code></td>
+<td><code>FALSE</code>なら結果を返し、<code>TRUE</code>なら指定環境に銘柄名に基づくオブジェクトを自動作成</td>
+</tr>
+</tbody>
+</table>
+<p>Yahooからの日次取得では、終了境界より前のデータを対象として指定し、実際に含まれる最終日も確認する。期間を省略したときの既定値に頼らず、分析期間をコードに残す。<a href="https://www.quantmod.com/documentation/getSymbols.html">quantmod：getSymbols()</a></p>
+<details>
+<summary>
+取得できない場合の保存済みデータの読み込み
+</summary>
+<p>通信環境や提供元の制限により取得できない場合は、LETUSから保存したファイルを使う。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>nintendo_data <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"data/nintendo-2001-2019.rds"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>RDSはRのオブジェクトを保存する形式である。<code>readRDS()</code>は保存時の型も含めて読み込むため、オンライン取得と同じオブジェクト名で続きを実行できる。</p>
+</details>
+<p>列名を短くそろえ、先頭と末尾を表示する。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(nintendo_data) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Open"</span>, <span class="st">"High"</span>, <span class="st">"Low"</span>, <span class="st">"Close"</span>, <span class="st">"Volume"</span>, <span class="st">"Adjusted"</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(nintendo_data)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           Open High  Low Close Volume Adjusted
+2001-01-04 1844 1900 1820  1895 106000 1135.199
+2001-01-05 1880 1924 1866  1924 131000 1152.572
+2001-01-08 1924 1924 1924  1924      0 1152.572
+2001-01-09 1885 1899 1832  1860  39000 1114.233
+2001-01-10 1862 1862 1800  1848  17000 1107.045
+2001-01-11 1830 1835 1798  1835  66000 1099.257</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(nintendo_data, <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           Open High  Low Close  Volume Adjusted
+2019-12-26 4347 4370 4334  4355 6470000 3611.855
+2019-12-27 4373 4402 4357  4381 6380000 3633.418
+2019-12-30 4381 4402 4350  4397 6213000 3646.688</code></pre>
+</div>
+</div>
+<p>先頭と末尾の日付から、期間は2001年1月4日～2019年12月30日である。行数は<code>nrow()</code>で確認する。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(nintendo_data)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4764</code></pre>
+</div>
+</div>
+<p>データは4,764行である。</p>
+<p>証券市場は毎日取引が行われるわけではない。東京証券取引所は土日、祝日、年末年始（12月31日～1月3日）を休業日とし、取引が行われる日は年に245日前後である。</p>
+<p>取得したデータに休業日の行が含まれていないか、出来高が0の行を数えて確認する。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(nintendo_data<span class="sc">$</span>Volume <span class="sc">==</span> <span class="dv">0</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 118</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(nintendo_data[nintendo_data<span class="sc">$</span>Volume <span class="sc">==</span> <span class="dv">0</span>])</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           Open High  Low Close Volume Adjusted
+2001-01-08 1924 1924 1924  1924      0 1152.572
+2001-02-12 1899 1899 1899  1899      0 1137.596
+2001-03-14 1940 1940 1940  1940      0 1162.157
+2001-03-20 2141 2141 2141  2141      0 1282.566
+2001-04-30 1980 1980 1980  1980      0 1189.520
+2001-05-03 2155 2155 2155  2155      0 1294.653</code></pre>
+</div>
+</div>
+<p><strong>出来高が0の行は118行</strong>あり、その多くは休業日に当たる。例えば2001年1月8日は成人の日で取引がなく、始値・高値・安値・終値は前の取引日の終値で埋められている。本節では価格の推移を描くためにそのまま使うが、日次リターンなどを計算する際は、これらの行を取引日として扱わない。</p>
+</section>
+</section>
+<section id="chapter-2株価の項目と調整後終値" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-2株価の項目と調整後終値">Chapter 2｜株価の項目と調整後終値</h2>
+<section id="株価データの構成" class="level3">
+<h3 class="anchored" data-anchor-id="株価データの構成">1. 株価データの構成</h3>
+<p>株価データには、価格だけでなく出来高や調整後の価格など、役割の異なる項目が含まれる。取得した六つの列の意味を確認しよう。始値・高値・安値・終値の四つをまとめて<strong>OHLC</strong>、日本語では<strong>4本値</strong>（よんほんね）ともいう。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>列名</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Open</code></td>
+<td>始値：その日の最初の取引価格</td>
+</tr>
+<tr class="even">
+<td><code>High</code></td>
+<td>高値：その日の最も高い取引価格</td>
+</tr>
+<tr class="odd">
+<td><code>Low</code></td>
+<td>安値：その日の最も低い取引価格</td>
+</tr>
+<tr class="even">
+<td><code>Close</code></td>
+<td>終値：株式分割を反映した終値の系列</td>
+</tr>
+<tr class="odd">
+<td><code>Volume</code></td>
+<td>出来高：その日の取引数量</td>
+</tr>
+<tr class="even">
+<td><code>Adjusted</code></td>
+<td>調整後終値：株式分割に加えて配当などの調整を反映する価格系列</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="価格の調整" class="level3">
+<h3 class="anchored" data-anchor-id="価格の調整">2. 価格の調整</h3>
+<p>Yahoo Financeは、終値<code>Close</code>のほかに、調整後終値<code>Adjusted</code>も提供している。最初と最後の行で、二つの列を比べる。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>nintendo_data[<span class="fu">c</span>(<span class="dv">1</span>, <span class="fu">nrow</span>(nintendo_data)), <span class="fu">c</span>(<span class="st">"Close"</span>, <span class="st">"Adjusted"</span>)]</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           Close Adjusted
+2001-01-04  1895 1135.199
+2019-12-30  4397 3646.688</code></pre>
+</div>
+</div>
+<p>2001年1月4日の<code>Adjusted</code>は1,135円で、<code>Close</code>の1,895円より低い。株価は、企業の価値が変わらなくても下がることがあり、<code>Adjusted</code>はその影響を取り除くように過去の価格を換算している。このような価格の変化をもたらす代表的な出来事が、<strong>株式分割</strong>と<strong>配当</strong>である。</p>
+<section id="株式分割" class="level4">
+<h4 class="anchored" data-anchor-id="株式分割">株式分割</h4>
+<p>株価の推移を見ると、ある日を境に株価が半分や10分の1に下がることがある。例えば任天堂の株価は、2022年9月末に一日で約10分の1になった。業績が急に悪化したためではなく、株式分割が行われたためである。</p>
+<p><strong>株式分割</strong>は、一株を複数の株式に分けることである。会社の資産や利益は変わらず、同じ会社を細かい株式に分け直すだけである。例えば一株を二株に分割すると、保有株式数は2倍となり、他の条件が同じなら一株当たりの価格は理論上半分になる。<a href="https://www.jpx.co.jp/glossary/ka/81.html">日本取引所グループ：株式分割</a></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>状態</th>
+<th style="text-align: right;">保有株式数</th>
+<th style="text-align: right;">一株当たりの価格</th>
+<th style="text-align: right;">保有株式の価値</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>分割前</td>
+<td style="text-align: right;">1株</td>
+<td style="text-align: right;">1,000円</td>
+<td style="text-align: right;">1,000円</td>
+</tr>
+<tr class="even">
+<td>分割後</td>
+<td style="text-align: right;">2株</td>
+<td style="text-align: right;">500円</td>
+<td style="text-align: right;">1,000円</td>
+</tr>
+</tbody>
+</table>
+<p>価値が変わらないのに企業が株式分割を行う主な目的は、<strong>投資単位</strong>を引き下げることにある。投資単位とは、株式を売買するのに必要な最低金額であり、日本の株式は通常100株単位で売買される。株価が1万円なら、最低でも100万円が必要となる。株価が上がって投資単位が大きくなると、個人投資家は買いにくくなる。分割によって投資単位を下げると、より多くの投資家が売買に参加しやすくなる。東京証券取引所も、上場会社に対して投資単位を5万円以上50万円未満とするよう求めている。</p>
+<div id="fig-split-adjustment-11" class="quarto-float quarto-figure quarto-figure-center anchored" alt="1株を2株に分割する例。調整前の終値は分割前日1,000円、分割当日500円。分割前日の価格を半分に換算すると、分割調整後の終値は両日とも500円となる。分割以外の値動きや配当はないと仮定する。" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-split-adjustment-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/split-adjustment.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="1株を2株に分割する例。調整前の終値は分割前日1,000円、分割当日500円。分割前日の価格を半分に換算すると、分割調整後の終値は両日とも500円となる。分割以外の値動きや配当はないと仮定する。">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-split-adjustment-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;1: 株式分割による価格調整
+</figcaption>
+</figure>
+</div>
+<p>図のように、分割前の価格を分割後の株数に合わせて換算すると、分割による見かけの下落がなくなる。</p>
+</section>
+<section id="配当" class="level4">
+<h4 class="anchored" data-anchor-id="配当">配当</h4>
+<p><strong>配当</strong>は、企業が利益の一部を株主に現金で支払うものである。配当を受け取る権利がなくなる最初の日を<strong>配当落ち日</strong>といい、この日以降に株式を買っても、その回の配当は受け取れない。このため、配当落ち日には株価が理論上配当額だけ下がる。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>状態</th>
+<th style="text-align: right;">一株当たりの価格</th>
+<th style="text-align: right;">受け取った配当</th>
+<th style="text-align: right;">合計</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>配当落ち前</td>
+<td style="text-align: right;">1,000円</td>
+<td style="text-align: right;">0円</td>
+<td style="text-align: right;">1,000円</td>
+</tr>
+<tr class="even">
+<td>配当落ち後</td>
+<td style="text-align: right;">980円</td>
+<td style="text-align: right;">20円</td>
+<td style="text-align: right;">1,000円</td>
+</tr>
+</tbody>
+</table>
+<p>株価は2%下がるが、株主は配当を受け取っているため、価値は変わらない。一回の下落は小さいが、毎年積み重なるため、株価だけで長期の投資成果を測ると過小評価になる。</p>
+</section>
+<section id="yahoo-financeの調整方法" class="level4">
+<h4 class="anchored" data-anchor-id="yahoo-financeの調整方法">Yahoo Financeの調整方法</h4>
+<p>Yahoo Financeの各列は、次のように調整されている。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>列</th>
+<th>株式分割</th>
+<th>配当</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Open</code>、<code>High</code>、<code>Low</code>、<code>Close</code></td>
+<td>調整済み</td>
+<td>調整なし</td>
+</tr>
+<tr class="even">
+<td><code>Adjusted</code></td>
+<td>調整済み</td>
+<td>調整済み</td>
+</tr>
+</tbody>
+</table>
+<p>調整は最新の価格を基準に、過去にさかのぼって行われる。</p>
+<ul>
+<li><strong>株式分割</strong>：分割日より前の価格を分割比率で割る。一株を十株に分割したなら、過去の価格はすべて10分の1になる。</li>
+<li><strong>配当</strong>：配当落ち日より前の価格に、「1 − 配当額 ÷ 配当落ち日の前日の終値」を掛ける。上の例では1 − 20 ÷ 1,000 = 0.98である。</li>
+</ul>
+<p>新しい分割や配当があるたびに、過去の値はすべて換算し直される。2001年1月4日の<code>Adjusted</code>が<code>Close</code>の約6割なのは、その後の配当が積み重なって反映されているためである。最後の行でも両者が一致しないのは、このデータが2019年より後に取得され、その後の配当も反映されているためである。<a href="https://finance.yahoo.com/quote/7974.T/history/">Yahoo Finance：履歴データの列定義</a></p>
+<p>本節では<code>Close</code>を使い、<strong>分割調整後の価格の推移</strong>を描く。配当を含む投資成果は、<code>Close</code>の変化だけでは判断できない。次回のリターン計算では、調整前の月末株価、配当、調整係数が区別されたCSVを用い、計算の内訳を確かめる。すでに調整済みの系列に分割係数や配当を重ねて加えると、二重調整になる点に注意する。</p>
+</section>
+</section>
+</section>
+<section id="chapter-3時系列データの処理と可視化" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-3時系列データの処理と可視化">Chapter 3｜時系列データの処理と可視化</h2>
+<p>株価のように、同じ対象を時間の順に観測したデータを<strong>時系列データ</strong>という。Rには時系列データを扱うための専用のデータ型とパッケージがある。本章では、それらを使って株価データを処理し、推移を可視化する。</p>
+<section id="xts型と日付インデックス" class="level3">
+<h3 class="anchored" data-anchor-id="xts型と日付インデックス">1. xts型と日付インデックス</h3>
+<p>時系列データでは、値と、その値が観測された日付を対応させて扱う。Rでは、そのためのパッケージとして<strong>zoo</strong>と<strong>xts</strong>がよく使われる。zooは、データに時刻や日付の<strong>インデックス</strong>を付けた時系列のデータ型を提供する。xtsはzooを拡張したパッケージであり、日付による抽出などの機能を加えた<strong>xts型</strong>を提供する。xts型にはzooの関数もそのまま使える。どちらもquantmodを読み込むと自動的に読み込まれるため、追加の<code>library()</code>は不要である。<a href="https://joshuaulrich.github.io/xts/">xts：基本操作</a></p>
+<p><code>getSymbols()</code>で取得した株価がどのデータ型か、<code>class()</code>で確認する。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(nintendo_data)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "xts" "zoo"</code></pre>
+</div>
+</div>
+<p>取得した株価はxts型である。<code>"zoo"</code>も表示されるのは、xts型がzooの時系列型を拡張したものだからである。</p>
+<p>xts型の各行に対応する日付は、<code>index()</code>で取り出せる。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">index</span>(nintendo_data))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "2001-01-04" "2001-01-05" "2001-01-08" "2001-01-09" "2001-01-10"
+[6] "2001-01-11"</code></pre>
+</div>
+</div>
+<div id="fig-date-index-11" class="quarto-float quarto-figure quarto-figure-center anchored" alt="数値列aが1、2、3、bが10、20、30の表。左は行番号1、2、3を持つデータフレーム、右は2000年1月1日から3日の日付インデックスを持つxts。数値はそのままで、各行に日付を対応させる。" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-date-index-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/date-index.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="数値列aが1、2、3、bが10、20、30の表。左は行番号1、2、3を持つデータフレーム、右は2000年1月1日から3日の日付インデックスを持つxts。数値はそのままで、各行に日付を対応させる。">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-date-index-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;2: 行番号と日付インデックス
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="xtsオブジェクトの作成と抽出" class="level3">
+<h3 class="anchored" data-anchor-id="xtsオブジェクトの作成と抽出">2. xtsオブジェクトの作成と抽出</h3>
+<p>数値データに日付を対応させると、自分でxtsオブジェクトを作れる。作成後は日付や期間を指定して観測を取り出せるので、まず小さなデータで仕組みを確認する。</p>
+<p>最初に、各行に対応させる日付を用意する。日付を表す文字列は、<code>as.Date()</code>で<strong>Date型</strong>に変換すると、日付としての加算や差の計算に使える。文字列で日付を作り、変換前後の違いを確かめる。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>dates_text <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"2000-01-01"</span>, <span class="st">"2000-01-02"</span>, <span class="st">"2000-01-03"</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(dates_text)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "character"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>dates <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(dates_text)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(dates)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Date"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>dates <span class="sc">+</span> <span class="dv">1</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "2000-01-02" "2000-01-03" "2000-01-04"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>dates[<span class="dv">3</span>] <span class="sc">-</span> dates[<span class="dv">1</span>]</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Time difference of 2 days</code></pre>
+</div>
+</div>
+<p><code>dates + 1</code>は一日後の日付を返す。文字列の<code>dates_text</code>に1を足すことはできない。日付らしく見える文字列と、Rが日付として扱う値を区別する。</p>
+<p>次に、<code>xts()</code>でデータと日付を結び付ける。<code>order.by</code>には各観測の日付を渡す。まず、一つの変数だけを観測した<strong>単変量時系列</strong>を、ベクトルから作る。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>price <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">102</span>, <span class="dv">101</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>price_xts <span class="ot">&lt;-</span> <span class="fu">xts</span>(price, <span class="at">order.by =</span> dates)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>price_xts</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           [,1]
+2000-01-01  100
+2000-01-02  102
+2000-01-03  101</code></pre>
+</div>
+</div>
+<p>ベクトルの各要素に、<code>dates</code>の日付が一つずつ対応している。</p>
+<p>複数の変数を同じ日付で観測した<strong>多変量時系列</strong>は、データフレームから作る。各列が一つの変数に当たる。取得した任天堂の株価も、6列を持つ多変量時系列である。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>sample_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">a =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>), <span class="at">b =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>))</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">index</span>(sample_data)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1 2 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>sample_xts <span class="ot">&lt;-</span> <span class="fu">xts</span>(sample_data, <span class="at">order.by =</span> dates)</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>sample_xts</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           a  b
+2000-01-01 1 10
+2000-01-02 2 20
+2000-01-03 3 30</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">index</span>(sample_xts)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "2000-01-01" "2000-01-02" "2000-01-03"</code></pre>
+</div>
+</div>
+<p>通常のデータフレームに対する<code>index()</code>は、この例では行位置の1、2、3を返す。<code>xts()</code>の<code>order.by</code>に各行の日付を渡すと、その日付で観測を識別できる。単変量でも多変量でも、日付の数とデータの行数は一致させる。</p>
+<p>xtsでは、文字列で指定した日付範囲を使って行を抽出できる。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>nintendo_2019 <span class="ot">&lt;-</span> nintendo_data[<span class="st">"2019"</span>]</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(nintendo_2019)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             Open   High    Low  Close   Volume Adjusted
+2019-01-04 2841.0 2863.0 2742.0 2803.0 25810000 2263.010
+2019-01-07 2933.0 2975.5 2911.5 2967.0 19343000 2395.417
+2019-01-08 2971.5 3020.0 2960.0 3002.0 16627000 2423.674
+2019-01-09 3044.0 3098.0 2986.5 3073.0 19112000 2480.996
+2019-01-10 3035.0 3076.0 2973.5 2979.5 20210000 2405.509
+2019-01-11 3025.0 3038.0 2998.0 3033.0 12012000 2448.702</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>nintendo_january <span class="ot">&lt;-</span> nintendo_data[<span class="st">"2019-01-01/2019-01-31"</span>]</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(nintendo_january)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 19</code></pre>
+</div>
+</div>
+<p><strong>練習1：</strong> 2018年4月から6月までの任天堂の株価を抽出し、最初と最後の日付を確認しなさい。</p>
+<details>
+<summary>
+解答例
+</summary>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>nintendo_2018q2 <span class="ot">&lt;-</span> nintendo_data[<span class="st">"2018-04-01/2018-06-30"</span>]</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(nintendo_2018q2, <span class="dv">1</span>)</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(nintendo_2018q2, <span class="dv">1</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>最初の日付は2018年4月2日、最後の日付は2018年6月29日である。<code>nintendo_data["2018-04/2018-06"]</code>のように月までの指定でも、同じ期間を抽出できる。</p>
+</details>
+</section>
+<section id="データフレームへの変換と作図" class="level3">
+<h3 class="anchored" data-anchor-id="データフレームへの変換と作図">3. データフレームへの変換と作図</h3>
+<p>quantmodによるローソク足の描画や移動平均の計算など、時系列分析のための多くのパッケージや関数は、xts型のデータをそのまま受け取る。一方、ggplot2は通常データフレームを対象に作図する。そこで作図の前に、xtsを日付列のあるデータフレームに変換する。日付を<code>Date</code>列に取り出し、価格などの列と組み合わせると、これまで学んだggplot2の書き方で株価の推移を描ける。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>nintendo_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Date =</span> <span class="fu">as.Date</span>(<span class="fu">index</span>(nintendo_data)),</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coredata</span>(nintendo_data)</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(nintendo_df)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        Date Open High  Low Close Volume Adjusted
+1 2001-01-04 1844 1900 1820  1895 106000 1135.199
+2 2001-01-05 1880 1924 1866  1924 131000 1152.572
+3 2001-01-08 1924 1924 1924  1924      0 1152.572
+4 2001-01-09 1885 1899 1832  1860  39000 1114.233
+5 2001-01-10 1862 1862 1800  1848  17000 1107.045
+6 2001-01-11 1830 1835 1798  1835  66000 1099.257</code></pre>
+</div>
+</div>
+<p><code>coredata()</code>はインデックスを除いたデータ部分を取り出す。Date型の列と数値の列を持つ表になれば、第6回以降と同じggplot2の書き方で作図できる。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>nintendo_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(nintendo_df, <span class="fu">aes</span>(<span class="at">x =</span> Date, <span class="at">y =</span> Close)) <span class="sc">+</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_date</span>(<span class="at">date_breaks =</span> <span class="st">"3 years"</span>, <span class="at">date_labels =</span> <span class="st">"%Y"</span>) <span class="sc">+</span></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Date"</span>, <span class="at">y =</span> <span class="st">"Close (JPY, split-adjusted)"</span>)</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(nintendo_plot)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-nintendo-close-11" class="quarto-float quarto-figure quarto-figure-center anchored" alt="2001年から2019年までの任天堂のClose系列。横軸は日付、縦軸は分割調整済みの円建て価格。配当の調整は含まない。" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-nintendo-close-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-nintendo-close-11-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="2001年から2019年までの任天堂のClose系列。横軸は日付、縦軸は分割調整済みの円建て価格。配当の調整は含まない。" width="1120">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nintendo-close-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;3: 任天堂の終値（分割調整済み・配当調整なし）
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><code>scale_x_date()</code>は日付軸の表示を設定する。<code>date_breaks = "3 years"</code>は3年ごとの目盛り、<code>date_labels = "%Y"</code>は西暦年の表示である。<code>"%Y/%m/%d"</code>なら年月日を表示できる。</p>
+<p><strong>練習2：</strong> Yahoo Financeでメルカリの東京市場の銘柄コードを調べ、2019年3月1日から2023年4月1日を終了境界とする日次データを取得しなさい。列名を任天堂と同じ六つにそろえ、Date列を持つ表に変換したうえで、<strong>高値<code>High</code></strong>の推移を描く。日付の目盛りは1年ごととする。通信障害時は<code>readRDS("data/mercari-2019-2023.rds")</code>で保存済みデータを読み込んで進める。</p>
+<details>
+<summary>
+解答例
+</summary>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># (1) データを取得する</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>mercari_data <span class="ot">&lt;-</span> <span class="fu">getSymbols</span>(</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Symbols =</span> <span class="st">"4385.T"</span>,</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">src =</span> <span class="st">"yahoo"</span>,</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">from =</span> <span class="st">"2019-03-01"</span>,</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">to =</span> <span class="st">"2023-04-01"</span>,</span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">auto.assign =</span> <span class="cn">FALSE</span></span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 通信障害時：mercari_data &lt;- readRDS("data/mercari-2019-2023.rds")</span></span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a><span class="co"># (2) 列名をそろえる</span></span>
+<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(mercari_data) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Open"</span>, <span class="st">"High"</span>, <span class="st">"Low"</span>, <span class="st">"Close"</span>, <span class="st">"Volume"</span>, <span class="st">"Adjusted"</span>)</span>
+<span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-14"><a href="#cb45-14" aria-hidden="true" tabindex="-1"></a><span class="co"># (3) Date列を持つデータフレームに変換する</span></span>
+<span id="cb45-15"><a href="#cb45-15" aria-hidden="true" tabindex="-1"></a>mercari_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb45-16"><a href="#cb45-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">Date =</span> <span class="fu">as.Date</span>(<span class="fu">index</span>(mercari_data)),</span>
+<span id="cb45-17"><a href="#cb45-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coredata</span>(mercari_data)</span>
+<span id="cb45-18"><a href="#cb45-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb45-19"><a href="#cb45-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-20"><a href="#cb45-20" aria-hidden="true" tabindex="-1"></a><span class="co"># (4) 高値の推移を描く</span></span>
+<span id="cb45-21"><a href="#cb45-21" aria-hidden="true" tabindex="-1"></a>mercari_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(mercari_df, <span class="fu">aes</span>(<span class="at">x =</span> Date, <span class="at">y =</span> High)) <span class="sc">+</span></span>
+<span id="cb45-22"><a href="#cb45-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
+<span id="cb45-23"><a href="#cb45-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_date</span>(<span class="at">date_breaks =</span> <span class="st">"1 year"</span>, <span class="at">date_labels =</span> <span class="st">"%Y"</span>) <span class="sc">+</span></span>
+<span id="cb45-24"><a href="#cb45-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Date"</span>, <span class="at">y =</span> <span class="st">"High (JPY, split-adjusted)"</span>)</span>
+<span id="cb45-25"><a href="#cb45-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-26"><a href="#cb45-26" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(mercari_plot)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>メルカリの銘柄コードは<code>"4385.T"</code>である。取得したデータは2019年3月1日～2023年3月31日の994行である。<code>aes()</code>の縦軸を<code>High</code>に、<code>date_breaks</code>を<code>"1 year"</code>に変更している。高値は2021年11月22日の7,390円が最も高い。</p>
+</details>
+</section>
+<section id="図とデータの保存" class="level3">
+<h3 class="anchored" data-anchor-id="図とデータの保存">4. 図とデータの保存</h3>
+<p>時系列データを保存するときは、値だけでなく日付も残し、後から対応を確認できるようにする。ここでは図と、日付列を含むCSVを<code>output</code>フォルダに保存する。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"output/nintendo-close.png"</span>, <span class="at">plot =</span> nintendo_plot, <span class="at">width =</span> <span class="dv">7</span>, <span class="at">height =</span> <span class="fl">4.5</span>)</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(nintendo_df, <span class="st">"output/nintendo-prices.csv"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>同名のファイルは上書きされる。元データを再利用するときは、銘柄、市場、取得期間、取得日、価格の調整方法も記録する。<code>script/lesson11.R</code>を保存して作業を終える。</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../lessons/10/index.html" class="pagination-link" aria-label="第10回：財務データ分析 III">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">第10回：財務データ分析 III</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
