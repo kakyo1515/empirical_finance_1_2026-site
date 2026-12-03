@@ -249,6 +249,12 @@ window.Quarto = {
  <span class="menu-text">第11回：株式データ分析 I</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/12/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第12回：株式データ分析 II</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -747,19 +753,20 @@ BE_t = \underbrace{(OA_t + FA_t)}_{\textcolor{red}{\scriptstyle\text{資産}}}
 </section>
 <section id="分析結果の保存" class="level3">
 <h3 class="anchored" data-anchor-id="分析結果の保存">5. 分析結果の保存</h3>
-<p>企業比較の結果をレポートで示したり、別の年度の結果と見比べたりできるよう、順位表と分布の図をファイルに保存する。表は数値の確認や再利用に、図はROEの分布を伝えるために使う。</p>
-<p>順位表は<code>write_csv()</code>、分布の図は<code>ggsave()</code>で<code>output</code>フォルダへ保存する。<code>write_csv()</code>はreadrの関数で、行番号の列を付けずにCSVを書き出す。</p>
+<p>企業比較の結果をレポートで示したり、別の年度の結果と見比べたりできるよう、順位表と分布の図をファイルに保存する。表は数値の確認や再利用に、図はROEの分布を伝えるために使う。あわせて、株主資本<code>BE</code>と期首株主資本<code>lagged_BE</code>を加えた全年度の財務データも保存する。</p>
+<p>表は<code>write_csv()</code>、分布の図は<code>ggsave()</code>で<code>output</code>フォルダへ保存する。<code>write_csv()</code>はreadrの関数で、行番号の列を付けずにCSVを書き出す。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(roe_ranking_2020, <span class="st">"output/roe-ranking-2020.csv"</span>)</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(</span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"output/roe-distribution-2020.png"</span>,</span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">plot =</span> roe_plot,</span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">width =</span> <span class="dv">7</span>,</span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">height =</span> <span class="fl">4.5</span></span>
-<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(financial_with_lag, <span class="st">"output/financial-data-with-be.csv"</span>)</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"output/roe-distribution-2020.png"</span>,</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">plot =</span> roe_plot,</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">width =</span> <span class="dv">7</span>,</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">height =</span> <span class="fl">4.5</span></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>同名のファイルは上書きされる。保存した表と図をFilesペインで確認し、<code>script/lesson08.R</code>も保存する。</p>
+<p>同名のファイルは上書きされる。保存した二つの表と図をFilesペインで確認し、<code>script/lesson08.R</code>も保存する。</p>
 
 
 </section>

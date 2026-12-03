@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>第12回：株式データ分析 II – 応用ファイナンス1</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../lessons/11/index.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37294f0e61b532b0f7ebd5ccc0471b30.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-2ca91016776c58decb83f80a962514dd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../lessons/12/index.html">第12回：株式データ分析 II</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">応用ファイナンス1</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="サーチ"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ガイダンス</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/01/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第1回：Rの基本操作 I</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第2回：Rの基本操作 II</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/03/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第3回：Rの基本操作 III</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第4回：Rの基本操作 IV</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/05/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第5回：Rの基本操作：演習</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/06/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第6回：tidyverse流による財務・株式データ分析</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/07/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第7回：財務データ分析 I</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/08/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第8回：財務データ分析 II</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/09/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第9回：休講</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/10/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第10回：財務データ分析 III</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/11/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第11回：株式データ分析 I</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/12/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">第12回：株式データ分析 II</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul>
+  <li><a href="#到達目標" id="toc-到達目標" class="nav-link active" data-scroll-target="#到達目標">到達目標</a></li>
+  <li><a href="#作業の準備" id="toc-作業の準備" class="nav-link" data-scroll-target="#作業の準備">作業の準備</a></li>
+  <li><a href="#chapter-1株価データの読み込み" id="toc-chapter-1株価データの読み込み" class="nav-link" data-scroll-target="#chapter-1株価データの読み込み">Chapter 1｜株価データの読み込み</a>
+  <ul class="collapse">
+  <li><a href="#csvの読み込みとデータの概要" id="toc-csvの読み込みとデータの概要" class="nav-link" data-scroll-target="#csvの読み込みとデータの概要">1. CSVの読み込みとデータの概要</a></li>
+  <li><a href="#配当と発行済株式数" id="toc-配当と発行済株式数" class="nav-link" data-scroll-target="#配当と発行済株式数">2. 配当と発行済株式数</a></li>
+  <li><a href="#株式分割と調整係数" id="toc-株式分割と調整係数" class="nav-link" data-scroll-target="#株式分割と調整係数">3. 株式分割と調整係数</a></li>
+  </ul></li>
+  <li><a href="#chapter-2時価総額" id="toc-chapter-2時価総額" class="nav-link" data-scroll-target="#chapter-2時価総額">Chapter 2｜時価総額</a>
+  <ul class="collapse">
+  <li><a href="#時価総額の計算" id="toc-時価総額の計算" class="nav-link" data-scroll-target="#時価総額の計算">1. 時価総額の計算</a></li>
+  <li><a href="#時価総額の分布" id="toc-時価総額の分布" class="nav-link" data-scroll-target="#時価総額の分布">2. 時価総額の分布</a></li>
+  </ul></li>
+  <li><a href="#chapter-3リターン" id="toc-chapter-3リターン" class="nav-link" data-scroll-target="#chapter-3リターン">Chapter 3｜リターン</a>
+  <ul class="collapse">
+  <li><a href="#トータルリターンの計算" id="toc-トータルリターンの計算" class="nav-link" data-scroll-target="#トータルリターンの計算">1. トータル・リターンの計算</a></li>
+  <li><a href="#超過リターンの計算" id="toc-超過リターンの計算" class="nav-link" data-scroll-target="#超過リターンの計算">2. 超過リターンの計算</a></li>
+  </ul></li>
+  <li><a href="#chapter-4株式データの探索的分析" id="toc-chapter-4株式データの探索的分析" class="nav-link" data-scroll-target="#chapter-4株式データの探索的分析">Chapter 4｜株式データの探索的分析</a>
+  <ul class="collapse">
+  <li><a href="#要約統計量" id="toc-要約統計量" class="nav-link" data-scroll-target="#要約統計量">1. 要約統計量</a></li>
+  <li><a href="#歪度" id="toc-歪度" class="nav-link" data-scroll-target="#歪度">2. 歪度</a></li>
+  <li><a href="#尖度" id="toc-尖度" class="nav-link" data-scroll-target="#尖度">3. 尖度</a></li>
+  <li><a href="#リターンのヒストグラム" id="toc-リターンのヒストグラム" class="nav-link" data-scroll-target="#リターンのヒストグラム">4. リターンのヒストグラム</a></li>
+  </ul></li>
+  <li><a href="#chapter-5リターンの累積" id="toc-chapter-5リターンの累積" class="nav-link" data-scroll-target="#chapter-5リターンの累積">Chapter 5｜リターンの累積</a>
+  <ul class="collapse">
+  <li><a href="#バイアンドホールドリターン" id="toc-バイアンドホールドリターン" class="nav-link" data-scroll-target="#バイアンドホールドリターン">1. バイ・アンド・ホールド・リターン</a></li>
+  <li><a href="#年次リターンの計算" id="toc-年次リターンの計算" class="nav-link" data-scroll-target="#年次リターンの計算">2. 年次リターンの計算</a></li>
+  <li><a href="#加工後のデータと図の保存" id="toc-加工後のデータと図の保存" class="nav-link" data-scroll-target="#加工後のデータと図の保存">3. 加工後のデータと図の保存</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">第12回：株式データ分析 II</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="到達目標" class="level2">
+<h2 class="anchored" data-anchor-id="到達目標">到達目標</h2>
+<ul>
+<li>株式分割と配当を反映して、月次のトータル・リターンと超過リターンを計算できる。</li>
+<li>時価総額を計算し、企業規模の分布をヒストグラムで確認できる。</li>
+<li>標準偏差、歪度、尖度を用いて、リターンの分布の特徴を説明できる。</li>
+<li>月次リターンを累積し、年次のバイ・アンド・ホールド・リターンを計算できる。</li>
+</ul>
+</section>
+<section id="作業の準備" class="level2">
+<h2 class="anchored" data-anchor-id="作業の準備">作業の準備</h2>
+<ol type="1">
+<li><code>empirical_finance.Rproj</code>を開く。</li>
+<li>Rスクリプトを新規作成し、<code>script/lesson12.R</code>として保存する。作成済みの場合は、そのファイルを開く。</li>
+<li><a href="../../data/lesson12/data_lesson12.csv" download="data_lesson12.csv">data_lesson12.csv をダウンロード</a>をクリックし、Project内の<code>data</code>フォルダに保存する。図と加工後のデータの保存先として、<code>output</code>フォルダも用意する。</li>
+</ol>
+<p>第11回では、一銘柄の日次株価を取得し、Yahoo Financeの調整後終値が株式分割と配当を反映した価格であることを確認した。今回は、調整前の月末株価、配当、分割の比率が別々の列に記録された複数企業の月次データを使う。株価と株式数から時価総額を求め、株式分割と配当を自分で反映して月次リターンを計算する。さらに、リターンの分布の特徴を調べ、月次リターンを年次リターンに累積する。</p>
+<p>Rスクリプトの先頭でtidyverseを読み込む。</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="chapter-1株価データの読み込み" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-1株価データの読み込み">Chapter 1｜株価データの読み込み</h2>
+<section id="csvの読み込みとデータの概要" class="level3">
+<h3 class="anchored" data-anchor-id="csvの読み込みとデータの概要">1. CSVの読み込みとデータの概要</h3>
+<p>月次の株価データのCSVを読み込み、行数と列数、先頭の行を確認する。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>stock_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/data_lesson12.csv"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(stock_raw)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 95040</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ncol</span>(stock_raw)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 9</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(stock_raw)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 9
+   year month month_ID firm_ID stock_price   DPS shares_outstanding
+  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;   &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;              &lt;dbl&gt;
+1  2015     1        1       1         954     0            2422000
+2  2015     2        2       1         960     0            2422000
+3  2015     3        3       1        1113     0            2422000
+4  2015     4        4       1        1081     0            2422000
+5  2015     5        5       1        1317     0            2422000
+6  2015     6        6       1        1366    29            2422000
+# ℹ 2 more variables: adjustment_coefficient &lt;dbl&gt;, R_F &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<p>データは95,040行、9列である。このCSVは分析練習用のシミュレーションデータであり、実在企業の株価ではない。各列の内容は次のとおりである。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>列名</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>year</code></td>
+<td>観測年</td>
+</tr>
+<tr class="even">
+<td><code>month</code></td>
+<td>観測月（1～12）</td>
+</tr>
+<tr class="odd">
+<td><code>month_ID</code></td>
+<td>月の通し番号。2015年1月が1、2016年1月が13、2020年12月が72</td>
+</tr>
+<tr class="even">
+<td><code>firm_ID</code></td>
+<td>企業ID</td>
+</tr>
+<tr class="odd">
+<td><code>stock_price</code></td>
+<td>月末の終値（円）。分割調整前の価格</td>
+</tr>
+<tr class="even">
+<td><code>DPS</code></td>
+<td>一株当たり配当額（Dividend Per Share、円）</td>
+</tr>
+<tr class="odd">
+<td><code>shares_outstanding</code></td>
+<td>月末の発行済株式数（株）</td>
+</tr>
+<tr class="even">
+<td><code>adjustment_coefficient</code></td>
+<td>当月の株式分割・併合に伴う調整係数</td>
+</tr>
+<tr class="odd">
+<td><code>R_F</code></td>
+<td>当月の無リスク金利（月次、小数表示）</td>
+</tr>
+</tbody>
+</table>
+<p>一行は「一企業・一か月」の観測であり、同じ企業が複数の月に登場する。第7回で扱った<strong>パネルデータ</strong>である。企業IDをカテゴリ変数に変換し、企業・月の順に並べてから、企業数と期間を確認する。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>stock_data <span class="ot">&lt;-</span> stock_raw <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">firm_ID =</span> <span class="fu">as.factor</span>(firm_ID)) <span class="sc">|&gt;</span> <span class="co"># 企業IDをカテゴリ変数に変換する</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(firm_ID, month_ID)              <span class="co"># 企業ごとに月の古い順に並べる</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">unique</span>(stock_data<span class="sc">$</span>firm_ID)) <span class="co"># 重複を除いた企業IDの数を数える</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1515</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">range</span>(stock_data<span class="sc">$</span>month_ID)         <span class="co"># 月の通し番号の最小値と最大値</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  1 72</code></pre>
+</div>
+</div>
+<p>企業は1,515社、期間は2015年1月から2020年12月までの72か月である。企業ごとの観測月数も数える。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>stock_data <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(firm_ID) <span class="sc">|&gt;</span> <span class="co"># 企業ごとの観測月数を列nに数える</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">min_months =</span> <span class="fu">min</span>(n),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_months =</span> <span class="fu">max</span>(n),</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">full_period_firms =</span> <span class="fu">sum</span>(n <span class="sc">==</span> <span class="dv">72</span>) <span class="co"># 72か月すべてがそろう企業を数える</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  min_months max_months full_period_firms
+       &lt;int&gt;      &lt;int&gt;             &lt;int&gt;
+1         12         72              1122</code></pre>
+</div>
+</div>
+<p>観測月数は企業によって12か月から72か月まで異なり、72か月すべてがそろう企業は1,122社である。</p>
+</section>
+<section id="配当と発行済株式数" class="level3">
+<h3 class="anchored" data-anchor-id="配当と発行済株式数">2. 配当と発行済株式数</h3>
+<p>企業ID 1の2017年3月から6月までの観測を表示する。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>stock_data <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(firm_ID <span class="sc">==</span> <span class="st">"1"</span>, month_ID <span class="sc">&gt;=</span> <span class="dv">27</span>, month_ID <span class="sc">&lt;=</span> <span class="dv">30</span>) <span class="sc">|&gt;</span> <span class="co"># 2017年3月～6月</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(year, month, stock_price, DPS, shares_outstanding,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>         adjustment_coefficient)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 6
+   year month stock_price   DPS shares_outstanding adjustment_coefficient
+  &lt;dbl&gt; &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;              &lt;dbl&gt;                  &lt;dbl&gt;
+1  2017     3        4371     0            2422000                    1  
+2  2017     4        4082     0            2906000                    1.2
+3  2017     5        3478     0            2906000                    1  
+4  2017     6        4317    43            2906000                    1  </code></pre>
+</div>
+</div>
+<p>2017年6月の<code>DPS</code>は43円であり、6月末時点の株主に一株当たり43円の配当が支払われたことを示す。第11回で学んだように、配当落ち日には株価が配当額だけ下がるため、株価の変化だけでは株主の収益を測れない。配当が記録されている月を数える。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>stock_data <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(DPS <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> <span class="co"># 配当が記録された行に限る</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(month)       <span class="co"># 月ごとに行数を数える</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  month     n
+  &lt;dbl&gt; &lt;int&gt;
+1     6  7125
+2    12  7125</code></pre>
+</div>
+</div>
+<p>配当は6月と12月にのみ記録されている。このデータでは、すべての企業が6月末と12月末に配当落ちすると仮定している。</p>
+<p>同じ表で、発行済株式数は3月末の2,422,000株から4月末の2,906,000株へ約1.2倍に増えている。発行済株式数は、新株発行、自社株買い、株式分割などで変化するため、各月の値を用いる。</p>
+</section>
+<section id="株式分割と調整係数" class="level3">
+<h3 class="anchored" data-anchor-id="株式分割と調整係数">3. 株式分割と調整係数</h3>
+<p>企業ID 1の4月の<code>adjustment_coefficient</code>は1.2であり、株式数の増加が旧1株を新1.2株とする株式分割によることを示している。分割の例として、企業ID 74の2017年5月から8月までの観測も表示する。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>stock_data <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(firm_ID <span class="sc">==</span> <span class="st">"74"</span>, month_ID <span class="sc">&gt;=</span> <span class="dv">29</span>, month_ID <span class="sc">&lt;=</span> <span class="dv">32</span>) <span class="sc">|&gt;</span> <span class="co"># 2017年5月～8月</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(year, month, stock_price, DPS, shares_outstanding,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>         adjustment_coefficient)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 6
+   year month stock_price   DPS shares_outstanding adjustment_coefficient
+  &lt;dbl&gt; &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;              &lt;dbl&gt;                  &lt;dbl&gt;
+1  2017     5        2816     0            4960000                      1
+2  2017     6        1402    11            9920000                      2
+3  2017     7        1420     0            9920000                      1
+4  2017     8        1502     0            9920000                      1</code></pre>
+</div>
+</div>
+<p>6月の調整係数は2であり、旧1株を新2株とする株式分割が行われた。株価は5月末の2,816円から6月末の1,402円へほぼ半分になり、発行済株式数は4,960,000株から9,920,000株へ2倍になっている。株主の保有株数も2倍になるため、株価だけを比べると、株主の資産の変化を誤って捉える。</p>
+<p>第11回のYahoo Financeでは、分割前の過去の価格がさかのぼって換算されていた。このデータの<code>stock_price</code>は換算されておらず、代わりに分割が起きた月の比率が<code>adjustment_coefficient</code>に記録されている。調整係数の値を数える。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(stock_data<span class="sc">$</span>adjustment_coefficient) <span class="co"># 調整係数の値ごとに行数を数える</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+  0.1   0.5     1   1.1   1.2     2 
+   81    17 94773    64    47    58 </code></pre>
+</div>
+</div>
+<p>95,040行のうち94,773行で調整係数は1であり、分割・併合は比較的まれである。2や1.2は分割、0.5や0.1は旧2株・旧10株を新1株とする併合を表す。</p>
+</section>
+</section>
+<section id="chapter-2時価総額" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-2時価総額">Chapter 2｜時価総額</h2>
+<section id="時価総額の計算" class="level3">
+<h3 class="anchored" data-anchor-id="時価総額の計算">1. 時価総額の計算</h3>
+<p>株価は一株当たりの価格であり、企業の規模を表さない。Chapter 1の企業ID 74のように、分割によって株価が半分になっても企業の規模は変わらない。企業全体の株式の価値を比べるには、株価に発行済株式数を掛ける。これを<strong>時価総額</strong>といい、Market Equityの略で<strong>ME</strong>と表す。<a href="https://www.jpx.co.jp/glossary/sa/179.html">日本取引所グループ：時価総額</a></p>
+<p><span class="math display">\[
+ME_t = P_t N_t
+\]</span></p>
+<p><span class="math inline">\(P_t\)</span>は月末の株価、<span class="math inline">\(N_t\)</span>は同じ月末の発行済株式数である。どちらも月末時点の値なので、時価総額も月末時点の値となる。第8回の株主資本<code>BE</code>が会計上の金額であるのに対して、<code>ME</code>は市場価格に基づく金額である。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>stock_data <span class="ot">&lt;-</span> stock_data <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">ME =</span> stock_price <span class="sc">*</span> shares_outstanding) <span class="co"># 月末の株価×発行済株式数</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>stock_data <span class="sc">|&gt;</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(firm_ID <span class="sc">==</span> <span class="st">"74"</span>, month_ID <span class="sc">&gt;=</span> <span class="dv">29</span>, month_ID <span class="sc">&lt;=</span> <span class="dv">31</span>) <span class="sc">|&gt;</span> <span class="co"># 2017年5月～7月</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(year, month, stock_price, shares_outstanding, ME)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 5
+   year month stock_price shares_outstanding          ME
+  &lt;dbl&gt; &lt;dbl&gt;       &lt;dbl&gt;              &lt;dbl&gt;       &lt;dbl&gt;
+1  2017     5        2816            4960000 13967360000
+2  2017     6        1402            9920000 13907840000
+3  2017     7        1420            9920000 14086400000</code></pre>
+</div>
+</div>
+<p>株価は円、株式数は株なので、<code>ME</code>の単位は円である。分割のあった2017年6月の時価総額は13,907,840,000円であり、5月の13,967,360,000円とほぼ同じである。株価と株式数はどちらも分割後の値であるため、時価総額の計算では調整係数を掛けない。</p>
+</section>
+<section id="時価総額の分布" class="level3">
+<h3 class="anchored" data-anchor-id="時価総額の分布">2. 時価総額の分布</h3>
+<p>企業間の時価総額を比較するには、観測する月をそろえる。異なる月を混ぜると、同じ企業が何度も数えられるため、ここでは<strong>2020年12月</strong>に限定して分布を調べる。横軸を読みやすくするため、時価総額を10億円単位に換算する。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>market_cap_2020 <span class="ot">&lt;-</span> stock_data <span class="sc">|&gt;</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">2020</span>, month <span class="sc">==</span> <span class="dv">12</span>) <span class="sc">|&gt;</span> <span class="co"># 2020年12月の観測に限る</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">ME_billion =</span> ME <span class="sc">/</span> <span class="dv">1000000000</span>) <span class="co"># 10億円単位に換算する</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(market_cap_2020)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1363</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(market_cap_2020<span class="sc">$</span>ME_billion)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
+    0.176    11.223    27.860   144.456    72.124 27338.837 </code></pre>
+</div>
+</div>
+<p>対象は1,363社である。時価総額の平均は約1,444.6億円、中央値は約278.6億円で、平均が中央値を大きく上回る。少数の大企業が平均を押し上げている可能性を、ヒストグラムで確かめる。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(market_cap_2020, <span class="fu">aes</span>(<span class="at">x =</span> ME_billion)) <span class="sc">+</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 40本の棒に分け、区間の境界を0にそろえる</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">40</span>, <span class="at">boundary =</span> <span class="dv">0</span>, <span class="at">fill =</span> <span class="st">"skyblue"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Market equity (billion JPY)"</span>, <span class="at">y =</span> <span class="st">"Number of firms"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-market-cap-full-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="少数の大企業により右裾が長くなり、多くの企業が左側に集中する時価総額のヒストグラム">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-market-cap-full-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-market-cap-full-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="少数の大企業により右裾が長くなり、多くの企業が左側に集中する時価総額のヒストグラム" width="1120">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-market-cap-full-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;1: 2020年12月の時価総額の分布
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>時価総額の分布は右に長い裾を持ち、大半の企業が一番左の棒に集まっている。全範囲を一度に示すと、この部分の違いが見えにくい。</p>
+<p><code>quantile()</code>は分位点を求める関数である。<code>probs = 0.95</code>とすると、値を小さい順に並べたときの95%の位置に対応する値を求める。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>me_95 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(market_cap_2020<span class="sc">$</span>ME_billion, <span class="at">probs =</span> <span class="fl">0.95</span>) <span class="co"># 小さい順に並べて95%の位置の値</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>me_95</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     95% 
+490.5566 </code></pre>
+</div>
+</div>
+<p>95%分位点は約490.56、円に戻すと約4,905.6億円である。横軸を0からこの値までの範囲に拡大し、棒の幅も細かくする。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>market_cap_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(market_cap_2020, <span class="fu">aes</span>(<span class="at">x =</span> ME_billion)) <span class="sc">+</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">binwidth =</span> <span class="fu">as.numeric</span>(me_95) <span class="sc">/</span> <span class="dv">30</span>, <span class="co"># 表示範囲をおよそ30区間に分ける棒の幅</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">boundary =</span> <span class="dv">0</span>,                      <span class="co"># 区間の境界を0にそろえる</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"skyblue"</span>,</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">"white"</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># データを残したまま、表示範囲だけを0～95%分位点に狭める</span></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">as.numeric</span>(me_95)), <span class="at">expand =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Market equity (billion JPY)"</span>, <span class="at">y =</span> <span class="st">"Number of firms"</span>)</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(market_cap_plot)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-market-cap-zoom-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="0から約490.56十億円までを拡大し、小規模企業の集中と右裾の形を示したヒストグラム">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-market-cap-zoom-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-market-cap-zoom-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="0から約490.56十億円までを拡大し、小規模企業の集中と右裾の形を示したヒストグラム" width="1120">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-market-cap-zoom-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;2: 時価総額の95%分位点までを拡大した分布
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><code>binwidth</code>は棒一本に対応する区間の幅、<code>boundary = 0</code>は区間の境界を0にそろえる指定である。ここでは表示範囲をおよそ30区間に分ける幅を設定した。<code>as.numeric()</code>は分位点に付いた名前を除き、数値として取り出すために使っている。</p>
+<p><code>coord_cartesian()</code>は、データを削除せずに表示範囲だけを変える。上位約5%の企業は表示範囲の外にあるが、元の表から除外したわけではない。<code>scale_x_continuous(limits = ...)</code>を使うと、範囲外の観測が削除されたうえで棒が描かれる。<a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html">ggplot2：座標の表示範囲</a></p>
+<p>拡大後も、時価総額の小さい側に企業が集中し、右側ほど少なくなる傾向が見られる。</p>
+<p><strong>練習1：</strong> 対象月を2019年12月に変え、企業数、時価総額の中央値、95%分位点を求めなさい。続いてヒストグラムを作り、右裾の長い形状が同様に見られるかを調べる。図の形を比較するときは、横軸の範囲と棒の幅もそろえる。</p>
+<details>
+<summary>
+解答例
+</summary>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>market_cap_2019 <span class="ot">&lt;-</span> stock_data <span class="sc">|&gt;</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">2019</span>, month <span class="sc">==</span> <span class="dv">12</span>) <span class="sc">|&gt;</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">ME_billion =</span> ME <span class="sc">/</span> <span class="dv">1000000000</span>)</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(market_cap_2019)</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span>(market_cap_2019<span class="sc">$</span>ME_billion)</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(market_cap_2019<span class="sc">$</span>ME_billion, <span class="at">probs =</span> <span class="fl">0.95</span>)</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 2020年12月の図と横軸の範囲・棒の幅をそろえる</span></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(market_cap_2019, <span class="fu">aes</span>(<span class="at">x =</span> ME_billion)) <span class="sc">+</span></span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(</span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">binwidth =</span> <span class="fu">as.numeric</span>(me_95) <span class="sc">/</span> <span class="dv">30</span>,</span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">boundary =</span> <span class="dv">0</span>,</span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"skyblue"</span>,</span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">"white"</span></span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">as.numeric</span>(me_95)), <span class="at">expand =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Market equity (billion JPY)"</span>, <span class="at">y =</span> <span class="st">"Number of firms"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>2019年12月の企業数は1,356社、中央値は約316.5億円、95%分位点は約5,899.8億円である。<code>binwidth</code>と<code>xlim</code>には2020年12月の<code>me_95</code>をそのまま使い、二つの図を同じ尺度で比べる。2019年12月も小さい側に企業が集中し、右裾の長い形状が見られる。</p>
+</details>
+</section>
+</section>
+<section id="chapter-3リターン" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-3リターン">Chapter 3｜リターン</h2>
+<section id="トータルリターンの計算" class="level3">
+<h3 class="anchored" data-anchor-id="トータルリターンの計算">1. トータル・リターンの計算</h3>
+<p>株式投資の収益には、株価の変化による<strong>キャピタル・ゲイン</strong>と、配当による<strong>インカム・ゲイン</strong>がある。両者を合わせ、前月末の株価で割ったものが<strong>トータル・リターン</strong>（配当込みリターン）である。</p>
+<p>株式分割があると、前月末の旧1株は当月末に<span class="math inline">\(a_t\)</span>株となる。<span class="math inline">\(a_t\)</span>は当月の調整係数である。当月末の株価を<span class="math inline">\(P_t\)</span>、一株当たり配当を<span class="math inline">\(D_t\)</span>とすると、旧1株を持っていた株主の当月末の資産は<span class="math inline">\(a_t(P_t+D_t)\)</span>となる。したがって、<span class="math inline">\(t\)</span>月のトータル・リターン<span class="math inline">\(R_t\)</span>は次のように計算できる。</p>
+<p><span id="eq-total-return-12"><span class="math display">\[
+R_t = \frac{(P_t + D_t)\,a_t - P_{t-1}}{P_{t-1}}
+\tag{1}\]</span></span></p>
+<p>分子の<span class="math inline">\((P_t + D_t)\,a_t\)</span>を<span class="math inline">\(a_tP_t\)</span>と<span class="math inline">\(a_tD_t\)</span>に分けると、トータル・リターンは二つの項の和として書き直せる。</p>
+<p><span class="math display">\[
+R_t
+= \underbrace{\frac{a_tP_t - P_{t-1}}{P_{t-1}}}_{\textcolor{red}{\scriptstyle\text{キャピタル・ゲイン}}}
++ \underbrace{\frac{a_tD_t}{P_{t-1}}}_{\textcolor{red}{\scriptstyle\text{インカム・ゲイン}}}
+\]</span></p>
+<p>第1項は、旧1株に相当する<span class="math inline">\(a_t\)</span>株の価値が、前月末の株価<span class="math inline">\(P_{t-1}\)</span>からどれだけ変化したかを表す。これが株価の変化による<strong>キャピタル・ゲイン</strong>の部分である。第2項は、<span class="math inline">\(a_t\)</span>株分の配当を前月末の株価で割ったものであり、配当による<strong>インカム・ゲイン</strong>の部分である。調整係数<span class="math inline">\(a_t\)</span>は両方の項に掛かる。</p>
+<p>大半の月は配当も株式分割もないため、<span class="math inline">\(D_t = 0\)</span>、<span class="math inline">\(a_t = 1\)</span>である。このとき、トータル・リターンは株価の月次変化率と一致する。</p>
+<p><span class="math display">\[
+R_t = \frac{P_t - P_{t-1}}{P_{t-1}}
+\]</span></p>
+<p>株式分割と配当が同じ月にある場合の例を示す。前月末の株価が1,000円の銘柄が月初に旧1株を新2株に分割し、月末の株価が520円、分割後の一株当たり配当が10円だったとする。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>時点</th>
+<th style="text-align: right;">保有株数</th>
+<th style="text-align: right;">一株当たりの価格</th>
+<th style="text-align: right;">一株当たり配当</th>
+<th style="text-align: right;">保有株式の価値と配当の合計</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>前月末</td>
+<td style="text-align: right;">1株</td>
+<td style="text-align: right;">1,000円</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1,000円</td>
+</tr>
+<tr class="even">
+<td>当月末</td>
+<td style="text-align: right;">2株</td>
+<td style="text-align: right;">520円</td>
+<td style="text-align: right;">10円</td>
+<td style="text-align: right;">(520 + 10) × 2 = 1,060円</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+R_t = \frac{(520 + 10) \times 2 - 1{,}000}{1{,}000}
+= \underbrace{\frac{520 \times 2 - 1{,}000}{1{,}000}}_{\textcolor{red}{\scriptstyle\text{キャピタル・ゲイン：}4\%}}
++ \underbrace{\frac{10 \times 2}{1{,}000}}_{\textcolor{red}{\scriptstyle\text{インカム・ゲイン：}2\%}}
+= 6\%
+\]</span></p>
+<p>一株当たりの価格は1,000円から520円に下がったが、保有する2株の価値は1,040円であり、キャピタル・ゲインは4%となる。これに2株分の配当20円によるインカム・ゲイン2%を加えると、トータル・リターンは6%となる。</p>
+<p>実際のデータで@eq-total-return-12 を計算するには、前月末の株価<span class="math inline">\(P_{t-1}\)</span>が必要である。データは企業・月の順に並んでいるため、<span class="math inline">\(P_{t-1}\)</span>は同じ企業の一つ前の行にある。第8回でROEの分母に前期の株主資本を用いたときと同じく、<code>group_by()</code>で企業ごとにグループ化し、<code>lag()</code>で一つ前の行の株価を<code>lagged_stock_price</code>として取り出す。そのうえで、<a href="#eq-total-return-12" class="quarto-xref">式&nbsp;<span>1</span></a> に従って月次リターン<code>R</code>を計算する。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>stock_data <span class="ot">&lt;-</span> stock_data <span class="sc">|&gt;</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(firm_ID) <span class="sc">|&gt;</span>                             <span class="co"># 別企業の株価が混ざらないよう企業別に処理する</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">lagged_stock_price =</span> <span class="fu">lag</span>(stock_price)) <span class="sc">|&gt;</span> <span class="co"># 同じ企業の前月末株価を取り出す</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">R =</span> ((stock_price <span class="sc">+</span> DPS) <span class="sc">*</span> adjustment_coefficient <span class="sc">-</span> <span class="co"># 旧1株分の当月末の価値</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>           lagged_stock_price) <span class="sc">/</span> lagged_stock_price     <span class="co"># 前月末株価との差を前月末株価で割る</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>stock_data <span class="sc">|&gt;</span></span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(firm_ID <span class="sc">==</span> <span class="st">"74"</span>, month_ID <span class="sc">&gt;=</span> <span class="dv">29</span>, month_ID <span class="sc">&lt;=</span> <span class="dv">31</span>) <span class="sc">|&gt;</span></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(year, month, stock_price, DPS, adjustment_coefficient,</span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a>         lagged_stock_price, R)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 7
+   year month stock_price   DPS adjustment_coefficient lagged_stock_price
+  &lt;dbl&gt; &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;                  &lt;dbl&gt;              &lt;dbl&gt;
+1  2017     5        2816     0                      1               2975
+2  2017     6        1402    11                      2               2816
+3  2017     7        1420     0                      1               1402
+# ℹ 1 more variable: R &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<p>調整係数2の分割があった2017年6月の<code>R</code>は約0.00355である。株価は2,816円から1,402円へほぼ半分になったが、分割と配当を反映すると、リターンはわずかな正の値となる。企業を区別せずに<code>lag()</code>を使うと、企業の切り替わりで別企業の株価が入り込むため、<code>group_by()</code>を忘れないようにする。</p>
+</section>
+<section id="超過リターンの計算" class="level3">
+<h3 class="anchored" data-anchor-id="超過リターンの計算">2. 超過リターンの計算</h3>
+<p>株式に投資しなくても、預金や短期国債のようにリスクのない運用で一定の収益率を得られる。この収益率を<strong>無リスク金利</strong>という。株式投資の成果は、リスクを取ったことで無リスク金利をどれだけ上回ったかで評価する。トータル・リターンから同じ月の無リスク金利を差し引いたものを、<strong>超過リターン</strong>という。</p>
+<p><span class="math display">\[
+R^e_t = R_t - R_{F,t}
+\]</span></p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>stock_data <span class="ot">&lt;-</span> stock_data <span class="sc">|&gt;</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Re =</span> R <span class="sc">-</span> R_F) <span class="co"># 同じ月の無リスク金利を差し引く</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>stock_data <span class="sc">|&gt;</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(firm_ID <span class="sc">==</span> <span class="st">"74"</span>, year <span class="sc">==</span> <span class="dv">2017</span>, month <span class="sc">==</span> <span class="dv">6</span>) <span class="sc">|&gt;</span></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(firm_ID, year, month, R, R_F, Re)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 6
+  firm_ID  year month       R       R_F      Re
+  &lt;fct&gt;   &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
+1 74       2017     6 0.00355 -0.000202 0.00375</code></pre>
+</div>
+</div>
+<p>このCSVの<code>R_F</code>は、すでに<strong>月次・小数表示</strong>で記録されている。したがって100や12で割らず、そのまま月次の<code>R</code>から引く。上の例では<code>R</code>が約0.00355、<code>Re</code>が約0.00375であり、<code>R_F</code>が負のため<code>Re</code>が<code>R</code>を上回る。</p>
+<p>ここまでで、<code>stock_data</code>には<code>ME</code>、<code>lagged_stock_price</code>、<code>R</code>、<code>Re</code>の4列が追加された。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(stock_data)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 13
+   year month month_ID firm_ID stock_price   DPS shares_outstanding
+  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt; &lt;fct&gt;         &lt;dbl&gt; &lt;dbl&gt;              &lt;dbl&gt;
+1  2015     1        1 1               954     0            2422000
+2  2015     2        2 1               960     0            2422000
+3  2015     3        3 1              1113     0            2422000
+4  2015     4        4 1              1081     0            2422000
+5  2015     5        5 1              1317     0            2422000
+6  2015     6        6 1              1366    29            2422000
+# ℹ 6 more variables: adjustment_coefficient &lt;dbl&gt;, R_F &lt;dbl&gt;, ME &lt;dbl&gt;,
+#   lagged_stock_price &lt;dbl&gt;, R &lt;dbl&gt;, Re &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<p><strong>練習2：</strong> 企業ID 1の2017年6月について、前月末株価、当月末株価、配当、調整係数を取り出し、トータル・リターンを計算しなさい。続いて無リスク金利を差し引き、<code>R</code>列と<code>Re</code>列の値に一致するか確かめる。</p>
+<details>
+<summary>
+解答例
+</summary>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>stock_data <span class="sc">|&gt;</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(firm_ID <span class="sc">==</span> <span class="st">"1"</span>, year <span class="sc">==</span> <span class="dv">2017</span>, month <span class="sc">==</span> <span class="dv">6</span>) <span class="sc">|&gt;</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(lagged_stock_price, stock_price, DPS, adjustment_coefficient,</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>         R_F, R, Re)</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 定義式による計算</span></span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>total_return_1 <span class="ot">&lt;-</span> ((<span class="dv">4317</span> <span class="sc">+</span> <span class="dv">43</span>) <span class="sc">*</span> <span class="dv">1</span> <span class="sc">-</span> <span class="dv">3478</span>) <span class="sc">/</span> <span class="dv">3478</span></span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>total_return_1</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>total_return_1 <span class="sc">-</span> (<span class="sc">-</span><span class="fl">0.000202</span>) <span class="co"># R_Fを差し引いて超過リターンを求める</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>前月末株価は3,478円、当月末株価は4,317円、配当は43円、調整係数は1である。トータル・リターンは約0.2536、超過リターンは約0.2538となり、<code>R</code>列と<code>Re</code>列の値に一致する。分割がない月なので、調整係数を掛けても値は変わらない。</p>
+</details>
+</section>
+</section>
+<section id="chapter-4株式データの探索的分析" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-4株式データの探索的分析">Chapter 4｜株式データの探索的分析</h2>
+<p>リターンの計算ができたので、続いて探索的データ分析に移ろう。</p>
+<section id="要約統計量" class="level3">
+<h3 class="anchored" data-anchor-id="要約統計量">1. 要約統計量</h3>
+<p>計算した月次リターンの特徴を、要約統計量から調べる。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(stock_data<span class="sc">$</span>R)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
+-0.3803 -0.0406  0.0103  0.0159  0.0648  0.5150    1515 </code></pre>
+</div>
+</div>
+<p><code>NA's</code>の1,515は、各企業の最初の月に<code>lagged_stock_price</code>が欠損し、リターンを計算できない行である。月次リターンの中央値は約1.03%、平均は約1.59%であり、最小値は約−38.03%、最大値は約51.50%である。</p>
+<p><code>summary()</code>では、値のばらつきの大きさや分布の形までは分からない。<code>sd()</code>で標準偏差、<code>var()</code>で分散を求める。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(stock_data<span class="sc">$</span>R, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)  <span class="co"># 欠損値を除いて標準偏差を求める</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.09113098</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">var</span>(stock_data<span class="sc">$</span>R, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="co"># 欠損値を除いて分散を求める</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.008304855</code></pre>
+</div>
+</div>
+<p><code>na.rm = TRUE</code>は、欠損値を除いてから計算する指定である。指定しないと、結果は<code>NA</code>となる。月次リターンの標準偏差は約0.0911、分散は約0.0083である。<code>sd()</code>と<code>var()</code>は、観測数<span class="math inline">\(n\)</span>ではなく<span class="math inline">\(n-1\)</span>で割る不偏分散に基づいて計算する。</p>
+</section>
+<section id="歪度" class="level3">
+<h3 class="anchored" data-anchor-id="歪度">2. 歪度</h3>
+<p>分布が左右対称かどうかは、<strong>歪度</strong>（skewness）で表す。<span class="math inline">\(n\)</span>個のリターン<span class="math inline">\(x_1, x_2, \dots, x_n\)</span>の平均を<span class="math inline">\(\bar{x}\)</span>、標準偏差を<span class="math inline">\(s\)</span>とすると、標本歪度は次のように計算できる。</p>
+<p><span class="math display">\[
+\text{歪度} = \frac{1}{n}\sum_{i=1}^{n}\left(\frac{x_i-\bar{x}}{s}\right)^3
+\]</span></p>
+<p>平均からの偏差を3乗するため、平均より大きい側に極端な値が多いと正、小さい側に多いと負の値を取る。左右対称な正規分布の歪度は0である。</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-skewness-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="三つの分布の比較。左は左裾が長く歪度が負、中央は左右対称で歪度が0、右は右裾が長く歪度が正。">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-skewness-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-skewness-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="三つの分布の比較。左は左裾が長く歪度が負、中央は左右対称で歪度が0、右は右裾が長く歪度が正。" width="1280">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-skewness-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;3: 歪度の符号と分布の形
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Rの基本パッケージには歪度を求める関数がないため、定義式に従って関数を作る。第4回で学んだ<code>function()</code>を使う。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>skewness <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  (<span class="dv">1</span> <span class="sc">/</span> <span class="fu">length</span>(x)) <span class="sc">*</span> <span class="fu">sum</span>(((x <span class="sc">-</span> <span class="fu">mean</span>(x)) <span class="sc">/</span> <span class="fu">sd</span>(x))<span class="sc">^</span><span class="dv">3</span>) <span class="co"># 標準化した偏差の3乗を平均する</span></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a><span class="fu">skewness</span>(<span class="fu">na.omit</span>(stock_data<span class="sc">$</span>R)) <span class="co"># 欠損値を除いたベクトルを渡す</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.5065672</code></pre>
+</div>
+</div>
+<p>関数の中では<code>na.rm = TRUE</code>を指定していないため、<code>na.omit()</code>で欠損値を除いたベクトルを渡している。<code>drop_na()</code>はデータフレームに使う関数であり、ベクトルには使えない。</p>
+<p>月次リターンの歪度は約0.507であり、正の値を取る。右裾が長く、大きな値上がりが大きな値下がりよりも起こりやすい分布である。歪度は、株価が予期せず暴落する<strong>クラッシュ・リスク</strong>を測る指標にも応用される。歪度が負で左裾の長い銘柄ほど、投資家が思わぬ大損を被りやすい。</p>
+</section>
+<section id="尖度" class="level3">
+<h3 class="anchored" data-anchor-id="尖度">3. 尖度</h3>
+<p>分布の中心の尖り具合と裾の厚さは、<strong>尖度</strong>（kurtosis）で表す。標本尖度は、偏差を4乗して次のように計算できる。</p>
+<p><span class="math display">\[
+\text{尖度} = \frac{1}{n}\sum_{i=1}^{n}\left(\frac{x_i-\bar{x}}{s}\right)^4
+\]</span></p>
+<p>正規分布の尖度は3である。尖度が3を上回る分布は、正規分布と比べて平均の周りで尖り、両裾も厚い。極端な値が正規分布から予想されるより多く現れることを意味する。正規分布の尖度が0になるよう、この値から3を引いたものを尖度と呼ぶこともある。</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-kurtosis-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="分散が同じ二つの分布の密度。実線の正規分布に比べ、破線の分布は中心が高く尖り、両裾が厚い。">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kurtosis-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-kurtosis-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="分散が同じ二つの分布の密度。実線の正規分布に比べ、破線の分布は中心が高く尖り、両裾が厚い。" width="1120">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kurtosis-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;4: 正規分布と尖度が3を上回る分布
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>歪度と同様に、尖度を求める関数を作る。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>kurtosis <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>  (<span class="dv">1</span> <span class="sc">/</span> <span class="fu">length</span>(x)) <span class="sc">*</span> <span class="fu">sum</span>(((x <span class="sc">-</span> <span class="fu">mean</span>(x)) <span class="sc">/</span> <span class="fu">sd</span>(x))<span class="sc">^</span><span class="dv">4</span>) <span class="co"># 標準化した偏差の4乗を平均する</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a><span class="fu">kurtosis</span>(<span class="fu">na.omit</span>(stock_data<span class="sc">$</span>R))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4.268045</code></pre>
+</div>
+</div>
+<p>月次リターンの尖度は約4.27であり、3を上回る。日次・月次を問わず、個別銘柄のリターンの尖度は3を上回ることが多い。リターンの分布は正規分布より中心が尖り、極端な値を取りやすい。このように裾の厚い分布を<strong>ファット・テール</strong>（fat tail）という。リターンが正規分布に従うと仮定してリスクを見積もると、暴落のような極端な損失が起こる確率を過小評価してしまう。これを<strong>ファット・テール・リスク</strong>という。</p>
+</section>
+<section id="リターンのヒストグラム" class="level3">
+<h3 class="anchored" data-anchor-id="リターンのヒストグラム">4. リターンのヒストグラム</h3>
+<p>最後に、月次リターンの分布をヒストグラムで確かめる。欠損値の行を除いてから描く。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>return_plot <span class="ot">&lt;-</span> stock_data <span class="sc">|&gt;</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(R)) <span class="sc">|&gt;</span> <span class="co"># リターンを計算できない行を除く</span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> R)) <span class="sc">+</span> <span class="co"># パイプで渡した表を作図に使う</span></span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">40</span>, <span class="at">fill =</span> <span class="st">"skyblue"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)) <span class="sc">+</span> <span class="co"># 縦軸の0と棒の下端の間の余白をなくす</span></span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Monthly stock return"</span>, <span class="at">y =</span> <span class="st">"Count"</span>)</span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(return_plot)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-return-hist-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="0付近を中心とする月次リターンのヒストグラム。右側の裾が左側より長く、中心が尖っている。">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-return-hist-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-return-hist-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="0付近を中心とする月次リターンのヒストグラム。右側の裾が左側より長く、中心が尖っている。" width="1120">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-return-hist-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;5: 月次リターンの分布
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><code>scale_y_continuous(expand = c(0, 0))</code>は、縦軸の0と棒の下端の間の余白をなくす指定である。分布は0付近に集中して尖り、右裾が左裾より長い。歪度が正、尖度が3を上回るという計算結果と一致する。</p>
+</section>
+</section>
+<section id="chapter-5リターンの累積" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-5リターンの累積">Chapter 5｜リターンの累積</h2>
+<section id="バイアンドホールドリターン" class="level3">
+<h3 class="anchored" data-anchor-id="バイアンドホールドリターン">1. バイ・アンド・ホールド・リターン</h3>
+<p>ここまでは、1か月という単一期間のリターンを扱ってきた。3か月や1年のリターンは、月次リターンを累積して求める。</p>
+<p>12月末にある銘柄を買い、売買せずに保有し続ける場合を考える。このように、一度投資した後は売買せずに保有し続けた場合のリターンを<strong>バイ・アンド・ホールド・リターン</strong>（buy-and-hold return）という。受け取った配当は、すぐに同じ銘柄に再投資すると考える。</p>
+<p>次の例では、12月末に株価100円で1株を買う。1月末に株価が80円に下がり、10円の配当を受け取る。配当10円を1月末の株価80円で再投資すると、0.125株を追加で買えるため、保有株数は1.125株となる。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>時点</th>
+<th style="text-align: right;">株価</th>
+<th style="text-align: right;">配当</th>
+<th style="text-align: right;">保有株数</th>
+<th style="text-align: right;">資産額 <span class="math inline">\(W\)</span></th>
+<th style="text-align: right;">リターン <span class="math inline">\(R\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1+R\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>12月末</td>
+<td style="text-align: right;">100円</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1株</td>
+<td style="text-align: right;">100円</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td>1月末</td>
+<td style="text-align: right;">80円</td>
+<td style="text-align: right;">10円</td>
+<td style="text-align: right;">1.125株</td>
+<td style="text-align: right;">90円</td>
+<td style="text-align: right;">−0.10</td>
+<td style="text-align: right;">(80 + 10) ÷ 100 = 0.90</td>
+</tr>
+<tr class="odd">
+<td>2月末</td>
+<td style="text-align: right;">96円</td>
+<td style="text-align: right;">0円</td>
+<td style="text-align: right;">1.125株</td>
+<td style="text-align: right;">108円</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">96 ÷ 80 = 1.20</td>
+</tr>
+<tr class="even">
+<td>3月末</td>
+<td style="text-align: right;">144円</td>
+<td style="text-align: right;">0円</td>
+<td style="text-align: right;">1.125株</td>
+<td style="text-align: right;">162円</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">144 ÷ 96 = 1.50</td>
+</tr>
+</tbody>
+</table>
+<p>1月の資産額は株価80円と配当10円の合計90円であり、12月末に対する資産額の比率<span class="math inline">\(W_{1月}/W_{12月} = 90 / 100 = 0.90\)</span>は、<span class="math inline">\(1+R_{1月}\)</span>と一致する。2月と3月も同様に、<span class="math inline">\(W_{2月}/W_{1月} = 108 / 90 = 1.20\)</span>、<span class="math inline">\(W_{3月}/W_{2月} = 162 / 108 = 1.50\)</span>であり、表の<span class="math inline">\(1+R\)</span>と一致する。</p>
+<p>このように、1か月の<span class="math inline">\(1+R\)</span>は資産額の比率に等しい。そこで、3か月間のバイ・アンド・ホールド・リターン<span class="math inline">\(R_{3か月}\)</span>も、同じ投資家の12月末から3月末までの資産額の比率で定める。この比率は、各月の比率の積に分解できる。</p>
+<p><span class="math display">\[
+1+R_{3か月} = \frac{W_{3月}}{W_{12月}}
+= \frac{W_{1月}}{W_{12月}} \times \frac{W_{2月}}{W_{1月}} \times \frac{W_{3月}}{W_{2月}}
+= (1+R_{1月})(1+R_{2月})(1+R_{3月})
+\]</span></p>
+<p>例では<span class="math inline">\(0.90 \times 1.20 \times 1.50 = 1.62\)</span>であり、<span class="math inline">\(162 / 100 = 1.62\)</span>と一致する。ここから1を引いた0.62、すなわち62%が3か月間のバイ・アンド・ホールド・リターンである。</p>
+<p>同じ考え方で、12か月の<span class="math inline">\(1+R_t\)</span>を掛け合わせて1を引くと、年次のリターンとなる。</p>
+<p><span id="eq-annual-return-12"><span class="math display">\[
+1 + R_{年} = (1+R_{1月})(1+R_{2月})\cdots(1+R_{12月}) = \prod_{t=1}^{12}(1+R_t)
+\tag{2}\]</span></span></p>
+</section>
+<section id="年次リターンの計算" class="level3">
+<h3 class="anchored" data-anchor-id="年次リターンの計算">2. 年次リターンの計算</h3>
+<p><a href="#eq-annual-return-12" class="quarto-xref">式&nbsp;<span>2</span></a> に従い、各企業の年次リターンを計算する。<code>group_by()</code>に<code>firm_ID</code>と<code>year</code>の二つを指定すると、企業と年の組み合わせごとにグループ化される。<code>prod()</code>は、ベクトルのすべての要素の積を求める関数である。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>annual_stock_data <span class="ot">&lt;-</span> stock_data <span class="sc">|&gt;</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(firm_ID, year) <span class="sc">|&gt;</span> <span class="co"># 企業と年の組み合わせごとに集計する</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">R =</span> <span class="fu">prod</span>(<span class="dv">1</span> <span class="sc">+</span> R) <span class="sc">-</span> <span class="dv">1</span>,     <span class="co"># 月次の1+Rを掛け合わせ、1を引いて年次にする</span></span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">R_F =</span> <span class="fu">prod</span>(<span class="dv">1</span> <span class="sc">+</span> R_F) <span class="sc">-</span> <span class="dv">1</span>, <span class="co"># 無リスク金利も同じように累積する</span></span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span>         <span class="co"># 集計後にグループ化を解除する</span></span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Re =</span> R <span class="sc">-</span> R_F)       <span class="co"># 年次の超過リターン</span></span>
+<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a>annual_stock_data</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 7,920 × 5
+   firm_ID  year      R        R_F     Re
+   &lt;fct&gt;   &lt;dbl&gt;  &lt;dbl&gt;      &lt;dbl&gt;  &lt;dbl&gt;
+ 1 1        2015 NA      0.00743   NA    
+ 2 1        2016  0.997  0.000565   0.997
+ 3 1        2017  0.688  0.0000484  0.688
+ 4 1        2018 -0.214  0.00579   -0.219
+ 5 1        2019  0.647 -0.000769   0.648
+ 6 1        2020 -0.284  0.000380  -0.285
+ 7 2        2015 NA      0.00743   NA    
+ 8 2        2016  0.375  0.000565   0.375
+ 9 2        2017  0.641  0.0000484  0.641
+10 2        2018 -0.220  0.00579   -0.225
+# ℹ 7,910 more rows</code></pre>
+</div>
+</div>
+<p><code>.groups = "drop"</code>は、集計後にグループ化を解除する指定である。年次の無リスク金利も、月次の無リスク金利を同じように累積して求めてから差し引く。</p>
+<p>年次データは7,920行となる。各企業の最初の年は1月のリターンが<code>NA</code>であるため、<code>prod()</code>の結果も<code>NA</code>となる。</p>
+<p>企業ID 1の2016年の年次リターンは約0.997であり、この年に株価と配当の再投資によって資産額がほぼ2倍になったことを示す。年次超過リターン<code>Re</code>は、12月末に無リスク資産で資金を借りてその銘柄を買い、翌年12月末まで保有し続けた場合の投資成果に当たる。</p>
+<p><strong>練習3：</strong> 各企業・各年について、上半期（1～6月）と下半期（7～12月）のバイ・アンド・ホールド・リターンを計算しなさい。続いて企業ID 1の2016年について、上半期と下半期のリターンから年次リターンを求め、<code>annual_stock_data</code>の値に一致するか確かめる。</p>
+<details>
+<summary>
+解答例
+</summary>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>half_stock_data <span class="ot">&lt;-</span> stock_data <span class="sc">|&gt;</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">half =</span> <span class="fu">ifelse</span>(month <span class="sc">&lt;=</span> <span class="dv">6</span>, <span class="dv">1</span>, <span class="dv">2</span>)) <span class="sc">|&gt;</span> <span class="co"># 1～6月を1、7～12月を2とする</span></span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(firm_ID, year, half) <span class="sc">|&gt;</span>          <span class="co"># 企業・年・半期ごとに集計する</span></span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">R =</span> <span class="fu">prod</span>(<span class="dv">1</span> <span class="sc">+</span> R) <span class="sc">-</span> <span class="dv">1</span>, <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a>firm1_2016 <span class="ot">&lt;-</span> half_stock_data <span class="sc">|&gt;</span></span>
+<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(firm_ID <span class="sc">==</span> <span class="st">"1"</span>, year <span class="sc">==</span> <span class="dv">2016</span>)</span>
+<span id="cb54-8"><a href="#cb54-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-9"><a href="#cb54-9" aria-hidden="true" tabindex="-1"></a>firm1_2016</span>
+<span id="cb54-10"><a href="#cb54-10" aria-hidden="true" tabindex="-1"></a><span class="fu">prod</span>(<span class="dv">1</span> <span class="sc">+</span> firm1_2016<span class="sc">$</span>R) <span class="sc">-</span> <span class="dv">1</span> <span class="co"># 上半期と下半期の1+Rを掛け合わせ、1を引く</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>第4回で学んだ<code>ifelse()</code>で月から半期の番号<code>half</code>を作り、<code>group_by()</code>に加えている。企業ID 1の2016年の上半期は約0.175、下半期は約0.699である。二つの<span class="math inline">\(1+R\)</span>を掛け合わせて1を引くと約0.997となり、年次リターンと一致する。</p>
+</details>
+</section>
+<section id="加工後のデータと図の保存" class="level3">
+<h3 class="anchored" data-anchor-id="加工後のデータと図の保存">3. 加工後のデータと図の保存</h3>
+<p>次回は、今回計算したリターンと時価総額を使って分析を進める。<code>ME</code>、<code>R</code>、<code>Re</code>を追加した月次の表、年次リターンの表、時価総額のヒストグラムを保存する。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(stock_data, <span class="st">"output/stock-data-with-returns.csv"</span>)</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(annual_stock_data, <span class="st">"output/annual-stock-data.csv"</span>)</span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"output/market-cap-2020-12.png"</span>,</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">plot =</span> market_cap_plot, <span class="at">width =</span> <span class="dv">7</span>, <span class="at">height =</span> <span class="fl">4.5</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>元のCSVは<code>data</code>フォルダに残し、加工後のCSVは<code>output</code>フォルダに保存する。最後に<code>script/lesson12.R</code>を保存する。</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../lessons/11/index.html" class="pagination-link" aria-label="第11回：株式データ分析 I">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">第11回：株式データ分析 I</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

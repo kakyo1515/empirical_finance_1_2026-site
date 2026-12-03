@@ -71,6 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
+<link href="../../lessons/12/index.html" rel="next">
 <link href="../../lessons/10/index.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -219,6 +220,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">第11回：株式データ分析 I</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/12/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第12回：株式データ分析 II</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -302,7 +309,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Rスクリプトでは、quantmodと第6回から使っているtidyverseを読み込む。Projectのオブジェクトが復元されても、パッケージは読み込む必要がある。</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(quantmod)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(quantmod) <span class="co"># 株価の取得と時系列データの処理に使う</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
@@ -351,11 +358,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>2001年から2019年末までの任天堂の株価を取得する。<code>auto.assign = FALSE</code>とすると、取得結果を自分で付けたオブジェクト名に代入できる。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>nintendo_data <span class="ot">&lt;-</span> <span class="fu">getSymbols</span>(</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Symbols =</span> <span class="st">"7974.T"</span>,</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">src =</span> <span class="st">"yahoo"</span>,</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">from =</span> <span class="st">"2001-01-01"</span>,</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">to =</span> <span class="st">"2020-01-01"</span>,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">auto.assign =</span> <span class="cn">FALSE</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Symbols =</span> <span class="st">"7974.T"</span>,  <span class="co"># 任天堂の東京市場の銘柄コード</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">src =</span> <span class="st">"yahoo"</span>,       <span class="co"># Yahoo Financeから取得する</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">from =</span> <span class="st">"2001-01-01"</span>, <span class="co"># 取得期間の開始日</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">to =</span> <span class="st">"2020-01-01"</span>,   <span class="co"># 終了境界。この日より前のデータを取得する</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">auto.assign =</span> <span class="cn">FALSE</span>  <span class="co"># 取得結果を左辺のオブジェクトに代入する</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <table class="caption-top table">
@@ -395,14 +402,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </summary>
 <p>通信環境や提供元の制限により取得できない場合は、LETUSから保存したファイルを使う。</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>nintendo_data <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"data/nintendo-2001-2019.rds"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>nintendo_data <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"data/nintendo-2001-2019.rds"</span>) <span class="co"># 保存済みの株価データを読み込む</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>RDSはRのオブジェクトを保存する形式である。<code>readRDS()</code>は保存時の型も含めて読み込むため、オンライン取得と同じオブジェクト名で続きを実行できる。</p>
 </details>
 <p>列名を短くそろえ、先頭と末尾を表示する。</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(nintendo_data) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Open"</span>, <span class="st">"High"</span>, <span class="st">"Low"</span>, <span class="st">"Close"</span>, <span class="st">"Volume"</span>, <span class="st">"Adjusted"</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(nintendo_data)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 列名を短い名前に置き換える</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(nintendo_data) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Open"</span>, <span class="st">"High"</span>, <span class="st">"Low"</span>, <span class="st">"Close"</span>, <span class="st">"Volume"</span>, <span class="st">"Adjusted"</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(nintendo_data)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>           Open High  Low Close Volume Adjusted
 2001-01-04 1844 1900 1820  1895 106000 1135.199
@@ -412,7 +420,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 2001-01-10 1862 1862 1800  1848  17000 1107.045
 2001-01-11 1830 1835 1798  1835  66000 1099.257</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(nintendo_data, <span class="dv">3</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(nintendo_data, <span class="dv">3</span>) <span class="co"># 末尾の3行を表示する</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>           Open High  Low Close  Volume Adjusted
 2019-12-26 4347 4370 4334  4355 6470000 3611.855
@@ -431,11 +439,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>証券市場は毎日取引が行われるわけではない。東京証券取引所は土日、祝日、年末年始（12月31日～1月3日）を休業日とし、取引が行われる日は年に245日前後である。</p>
 <p>取得したデータに休業日の行が含まれていないか、出来高が0の行を数えて確認する。</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(nintendo_data<span class="sc">$</span>Volume <span class="sc">==</span> <span class="dv">0</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(nintendo_data<span class="sc">$</span>Volume <span class="sc">==</span> <span class="dv">0</span>)                 <span class="co"># TRUEを1として数え、出来高が0の行数を求める</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 118</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(nintendo_data[nintendo_data<span class="sc">$</span>Volume <span class="sc">==</span> <span class="dv">0</span>])</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(nintendo_data[nintendo_data<span class="sc">$</span>Volume <span class="sc">==</span> <span class="dv">0</span>]) <span class="co"># 出来高が0の行だけを取り出す</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>           Open High  Low Close Volume Adjusted
 2001-01-08 1924 1924 1924  1924      0 1152.572
@@ -497,7 +505,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="価格の調整">2. 価格の調整</h3>
 <p>Yahoo Financeは、終値<code>Close</code>のほかに、調整後終値<code>Adjusted</code>も提供している。最初と最後の行で、二つの列を比べる。</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>nintendo_data[<span class="fu">c</span>(<span class="dv">1</span>, <span class="fu">nrow</span>(nintendo_data)), <span class="fu">c</span>(<span class="st">"Close"</span>, <span class="st">"Adjusted"</span>)]</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># [行, 列]の形で、最初と最後の行のCloseとAdjustedを取り出す</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>nintendo_data[<span class="fu">c</span>(<span class="dv">1</span>, <span class="fu">nrow</span>(nintendo_data)), <span class="fu">c</span>(<span class="st">"Close"</span>, <span class="st">"Adjusted"</span>)]</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>           Close Adjusted
 2001-01-04  1895 1135.199
@@ -534,7 +543,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>価値が変わらないのに企業が株式分割を行う主な目的は、<strong>投資単位</strong>を引き下げることにある。投資単位とは、株式を売買するのに必要な最低金額であり、日本の株式は通常100株単位で売買される。株価が1万円なら、最低でも100万円が必要となる。株価が上がって投資単位が大きくなると、個人投資家は買いにくくなる。分割によって投資単位を下げると、より多くの投資家が売買に参加しやすくなる。東京証券取引所も、上場会社に対して投資単位を5万円以上50万円未満とするよう求めている。</p>
-<div id="fig-split-adjustment-11" class="quarto-float quarto-figure quarto-figure-center anchored" alt="1株を2株に分割する例。調整前の終値は分割前日1,000円、分割当日500円。分割前日の価格を半分に換算すると、分割調整後の終値は両日とも500円となる。分割以外の値動きや配当はないと仮定する。" data-fig-align="center">
+<div id="fig-split-adjustment-11" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="1株を2株に分割する例。調整前の終値は分割前日1,000円、分割当日500円。分割前日の価格を半分に換算すると、分割調整後の終値は両日とも500円となる。分割以外の値動きや配当はないと仮定する。">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-split-adjustment-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/split-adjustment.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="1株を2株に分割する例。調整前の終値は分割前日1,000円、分割当日500円。分割前日の価格を半分に換算すると、分割調整後の終値は両日とも500円となる。分割以外の値動きや配当はないと仮定する。">
@@ -617,7 +626,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>時系列データでは、値と、その値が観測された日付を対応させて扱う。Rでは、そのためのパッケージとして<strong>zoo</strong>と<strong>xts</strong>がよく使われる。zooは、データに時刻や日付の<strong>インデックス</strong>を付けた時系列のデータ型を提供する。xtsはzooを拡張したパッケージであり、日付による抽出などの機能を加えた<strong>xts型</strong>を提供する。xts型にはzooの関数もそのまま使える。どちらもquantmodを読み込むと自動的に読み込まれるため、追加の<code>library()</code>は不要である。<a href="https://joshuaulrich.github.io/xts/">xts：基本操作</a></p>
 <p><code>getSymbols()</code>で取得した株価がどのデータ型か、<code>class()</code>で確認する。</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(nintendo_data)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(nintendo_data) <span class="co"># データ型を確認する</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "xts" "zoo"</code></pre>
 </div>
@@ -625,13 +634,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>取得した株価はxts型である。<code>"zoo"</code>も表示されるのは、xts型がzooの時系列型を拡張したものだからである。</p>
 <p>xts型の各行に対応する日付は、<code>index()</code>で取り出せる。</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">index</span>(nintendo_data))</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">index</span>(nintendo_data)) <span class="co"># 各行に対応する日付を取り出す</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "2001-01-04" "2001-01-05" "2001-01-08" "2001-01-09" "2001-01-10"
 [6] "2001-01-11"</code></pre>
 </div>
 </div>
-<div id="fig-date-index-11" class="quarto-float quarto-figure quarto-figure-center anchored" alt="数値列aが1、2、3、bが10、20、30の表。左は行番号1、2、3を持つデータフレーム、右は2000年1月1日から3日の日付インデックスを持つxts。数値はそのままで、各行に日付を対応させる。" data-fig-align="center">
+<div id="fig-date-index-11" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="数値列aが1、2、3、bが10、20、30の表。左は行番号1、2、3を持つデータフレーム、右は2000年1月1日から3日の日付インデックスを持つxts。数値はそのままで、各行に日付を対応させる。">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-date-index-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/date-index.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="数値列aが1、2、3、bが10、20、30の表。左は行番号1、2、3を持つデータフレーム、右は2000年1月1日から3日の日付インデックスを持つxts。数値はそのままで、各行に日付を対応させる。">
@@ -647,21 +656,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>数値データに日付を対応させると、自分でxtsオブジェクトを作れる。作成後は日付や期間を指定して観測を取り出せるので、まず小さなデータで仕組みを確認する。</p>
 <p>最初に、各行に対応させる日付を用意する。日付を表す文字列は、<code>as.Date()</code>で<strong>Date型</strong>に変換すると、日付としての加算や差の計算に使える。文字列で日付を作り、変換前後の違いを確かめる。</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>dates_text <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"2000-01-01"</span>, <span class="st">"2000-01-02"</span>, <span class="st">"2000-01-03"</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>dates_text <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"2000-01-01"</span>, <span class="st">"2000-01-02"</span>, <span class="st">"2000-01-03"</span>) <span class="co"># 日付を表す文字列</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(dates_text)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "character"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>dates <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(dates_text)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>dates <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(dates_text) <span class="co"># 文字列をDate型に変換する</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(dates)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Date"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>dates <span class="sc">+</span> <span class="dv">1</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>dates <span class="sc">+</span> <span class="dv">1</span>           <span class="co"># 各日付の一日後</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "2000-01-02" "2000-01-03" "2000-01-04"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>dates[<span class="dv">3</span>] <span class="sc">-</span> dates[<span class="dv">1</span>]</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>dates[<span class="dv">3</span>] <span class="sc">-</span> dates[<span class="dv">1</span>] <span class="co"># 日付の差（日数）</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Time difference of 2 days</code></pre>
 </div>
@@ -670,7 +679,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>次に、<code>xts()</code>でデータと日付を結び付ける。<code>order.by</code>には各観測の日付を渡す。まず、一つの変数だけを観測した<strong>単変量時系列</strong>を、ベクトルから作る。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>price <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">102</span>, <span class="dv">101</span>)</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>price_xts <span class="ot">&lt;-</span> <span class="fu">xts</span>(price, <span class="at">order.by =</span> dates)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>price_xts <span class="ot">&lt;-</span> <span class="fu">xts</span>(price, <span class="at">order.by =</span> dates) <span class="co"># 各値に日付を一つずつ対応させる</span></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>price_xts</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>           [,1]
@@ -683,11 +692,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>複数の変数を同じ日付で観測した<strong>多変量時系列</strong>は、データフレームから作る。各列が一つの変数に当たる。取得した任天堂の株価も、6列を持つ多変量時系列である。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>sample_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">a =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>), <span class="at">b =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>))</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">index</span>(sample_data)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">index</span>(sample_data) <span class="co"># データフレームでは行位置を返す</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1 2 3</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>sample_xts <span class="ot">&lt;-</span> <span class="fu">xts</span>(sample_data, <span class="at">order.by =</span> dates)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>sample_xts <span class="ot">&lt;-</span> <span class="fu">xts</span>(sample_data, <span class="at">order.by =</span> dates) <span class="co"># 各行に日付を対応させる</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>sample_xts</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>           a  b
@@ -695,7 +704,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 2000-01-02 2 20
 2000-01-03 3 30</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">index</span>(sample_xts)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">index</span>(sample_xts)  <span class="co"># xtsでは日付を返す</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "2000-01-01" "2000-01-02" "2000-01-03"</code></pre>
 </div>
@@ -703,7 +712,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>通常のデータフレームに対する<code>index()</code>は、この例では行位置の1、2、3を返す。<code>xts()</code>の<code>order.by</code>に各行の日付を渡すと、その日付で観測を識別できる。単変量でも多変量でも、日付の数とデータの行数は一致させる。</p>
 <p>xtsでは、文字列で指定した日付範囲を使って行を抽出できる。</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>nintendo_2019 <span class="ot">&lt;-</span> nintendo_data[<span class="st">"2019"</span>]</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>nintendo_2019 <span class="ot">&lt;-</span> nintendo_data[<span class="st">"2019"</span>] <span class="co"># 2019年の行をすべて取り出す</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(nintendo_2019)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>             Open   High    Low  Close   Volume Adjusted
@@ -714,7 +723,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 2019-01-10 3035.0 3076.0 2973.5 2979.5 20210000 2405.509
 2019-01-11 3025.0 3038.0 2998.0 3033.0 12012000 2448.702</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>nintendo_january <span class="ot">&lt;-</span> nintendo_data[<span class="st">"2019-01-01/2019-01-31"</span>]</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>nintendo_january <span class="ot">&lt;-</span> nintendo_data[<span class="st">"2019-01-01/2019-01-31"</span>] <span class="co"># 「開始日/終了日」で期間を指定する</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(nintendo_january)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 19</code></pre>
@@ -727,8 +736,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </summary>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>nintendo_2018q2 <span class="ot">&lt;-</span> nintendo_data[<span class="st">"2018-04-01/2018-06-30"</span>]</span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(nintendo_2018q2, <span class="dv">1</span>)</span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(nintendo_2018q2, <span class="dv">1</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(nintendo_2018q2, <span class="dv">1</span>) <span class="co"># 最初の1行</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(nintendo_2018q2, <span class="dv">1</span>) <span class="co"># 最後の1行</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>最初の日付は2018年4月2日、最後の日付は2018年6月29日である。<code>nintendo_data["2018-04/2018-06"]</code>のように月までの指定でも、同じ期間を抽出できる。</p>
 </details>
@@ -738,8 +747,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>quantmodによるローソク足の描画や移動平均の計算など、時系列分析のための多くのパッケージや関数は、xts型のデータをそのまま受け取る。一方、ggplot2は通常データフレームを対象に作図する。そこで作図の前に、xtsを日付列のあるデータフレームに変換する。日付を<code>Date</code>列に取り出し、価格などの列と組み合わせると、これまで学んだggplot2の書き方で株価の推移を描ける。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>nintendo_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Date =</span> <span class="fu">as.Date</span>(<span class="fu">index</span>(nintendo_data)),</span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coredata</span>(nintendo_data)</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Date =</span> <span class="fu">as.Date</span>(<span class="fu">index</span>(nintendo_data)), <span class="co"># 日付インデックスをDate型の列にする</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coredata</span>(nintendo_data)               <span class="co"># 日付を除いた価格・出来高の値</span></span>
 <span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(nintendo_df)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
@@ -756,13 +765,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><code>coredata()</code>はインデックスを除いたデータ部分を取り出す。Date型の列と数値の列を持つ表になれば、第6回以降と同じggplot2の書き方で作図できる。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>nintendo_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(nintendo_df, <span class="fu">aes</span>(<span class="at">x =</span> Date, <span class="at">y =</span> Close)) <span class="sc">+</span></span>
-<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
-<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_date</span>(<span class="at">date_breaks =</span> <span class="st">"3 years"</span>, <span class="at">date_labels =</span> <span class="st">"%Y"</span>) <span class="sc">+</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"blue"</span>) <span class="sc">+</span> <span class="co"># 終値の推移を折れ線で描く</span></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_date</span>(<span class="at">date_breaks =</span> <span class="st">"3 years"</span>, <span class="at">date_labels =</span> <span class="st">"%Y"</span>) <span class="sc">+</span> <span class="co"># 3年ごとの目盛りに西暦年を表示する</span></span>
 <span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Date"</span>, <span class="at">y =</span> <span class="st">"Close (JPY, split-adjusted)"</span>)</span>
 <span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(nintendo_plot)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-nintendo-close-11" class="quarto-float quarto-figure quarto-figure-center anchored" alt="2001年から2019年までの任天堂のClose系列。横軸は日付、縦軸は分割調整済みの円建て価格。配当の調整は含まない。" data-fig-align="center">
+<div id="fig-nintendo-close-11" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="2001年から2019年までの任天堂のClose系列。横軸は日付、縦軸は分割調整済みの円建て価格。配当の調整は含まない。">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-nintendo-close-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-nintendo-close-11-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="2001年から2019年までの任天堂のClose系列。横軸は日付、縦軸は分割調整済みの円建て価格。配当の調整は含まない。" width="1120">
@@ -1232,6 +1241,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../../lessons/12/index.html" class="pagination-link" aria-label="第12回：株式データ分析 II">
+        <span class="nav-page-text">第12回：株式データ分析 II</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->
