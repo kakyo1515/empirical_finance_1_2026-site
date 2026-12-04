@@ -363,15 +363,14 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(stock_raw)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 9
-   year month month_ID firm_ID stock_price   DPS shares_outstanding
-  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;   &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;              &lt;dbl&gt;
-1  2015     1        1       1         954     0            2422000
-2  2015     2        2       1         960     0            2422000
-3  2015     3        3       1        1113     0            2422000
-4  2015     4        4       1        1081     0            2422000
-5  2015     5        5       1        1317     0            2422000
-6  2015     6        6       1        1366    29            2422000
-# ℹ 2 more variables: adjustment_coefficient &lt;dbl&gt;, R_F &lt;dbl&gt;</code></pre>
+   year month month_ID firm_ID stock_price   DPS shares_outstanding adjustment_coefficient      R_F
+  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;   &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;              &lt;dbl&gt;                  &lt;dbl&gt;    &lt;dbl&gt;
+1  2015     1        1       1         954     0            2422000                      1 0.000651
+2  2015     2        2       1         960     0            2422000                      1 0.000583
+3  2015     3        3       1        1113     0            2422000                      1 0.000611
+4  2015     4        4       1        1081     0            2422000                      1 0.000685
+5  2015     5        5       1        1317     0            2422000                      1 0.000737
+6  2015     6        6       1        1366    29            2422000                      1 0.000695</code></pre>
 </div>
 </div>
 <p>データは95,040行、9列である。このCSVは分析練習用のシミュレーションデータであり、実在企業の株価ではない。各列の内容は次のとおりである。</p>
@@ -576,7 +575,7 @@ ME_t = P_t N_t
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">40</span>, <span class="at">boundary =</span> <span class="dv">0</span>, <span class="at">fill =</span> <span class="st">"skyblue"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Market equity (billion JPY)"</span>, <span class="at">y =</span> <span class="st">"Number of firms"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-market-cap-full-12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="少数の大企業により右裾が長くなり、多くの企業が左側に集中する時価総額のヒストグラム" data-fig-align="center">
+<div id="fig-market-cap-full-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="少数の大企業により右裾が長くなり、多くの企業が左側に集中する時価総額のヒストグラム">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-market-cap-full-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-market-cap-full-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="少数の大企業により右裾が長くなり、多くの企業が左側に集中する時価総額のヒストグラム" width="1120">
@@ -613,7 +612,7 @@ ME_t = P_t N_t
 <span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(market_cap_plot)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-market-cap-zoom-12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="0から約490.56十億円までを拡大し、小規模企業の集中と右裾の形を示したヒストグラム" data-fig-align="center">
+<div id="fig-market-cap-zoom-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="0から約490.56十億円までを拡大し、小規模企業の集中と右裾の形を示したヒストグラム">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-market-cap-zoom-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-market-cap-zoom-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="0から約490.56十億円までを拡大し、小規模企業の集中と右裾の形を示したヒストグラム" width="1120">
@@ -737,12 +736,11 @@ R_t = \frac{(520 + 10) \times 2 - 1{,}000}{1{,}000}
 <span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a>         lagged_stock_price, R)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 7
-   year month stock_price   DPS adjustment_coefficient lagged_stock_price
-  &lt;dbl&gt; &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;                  &lt;dbl&gt;              &lt;dbl&gt;
-1  2017     5        2816     0                      1               2975
-2  2017     6        1402    11                      2               2816
-3  2017     7        1420     0                      1               1402
-# ℹ 1 more variable: R &lt;dbl&gt;</code></pre>
+   year month stock_price   DPS adjustment_coefficient lagged_stock_price        R
+  &lt;dbl&gt; &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;                  &lt;dbl&gt;              &lt;dbl&gt;    &lt;dbl&gt;
+1  2017     5        2816     0                      1               2975 -0.0534 
+2  2017     6        1402    11                      2               2816  0.00355
+3  2017     7        1420     0                      1               1402  0.0128 </code></pre>
 </div>
 </div>
 <p>調整係数2の分割があった2017年6月の<code>R</code>は約0.00355である。株価は2,816円から1,402円へほぼ半分になったが、分割と配当を反映すると、リターンはわずかな正の値となる。企業を区別せずに<code>lag()</code>を使うと、企業の切り替わりで別企業の株価が入り込むため、<code>group_by()</code>を忘れないようにする。</p>
@@ -768,21 +766,25 @@ R^e_t = R_t - R_{F,t}
 </div>
 </div>
 <p>このCSVの<code>R_F</code>は、すでに<strong>月次・小数表示</strong>で記録されている。したがって100や12で割らず、そのまま月次の<code>R</code>から引く。上の例では<code>R</code>が約0.00355、<code>Re</code>が約0.00375であり、<code>R_F</code>が負のため<code>Re</code>が<code>R</code>を上回る。</p>
-<p>ここまでで、<code>stock_data</code>には<code>ME</code>、<code>lagged_stock_price</code>、<code>R</code>、<code>Re</code>の4列が追加された。</p>
+<p>ここまでで、<code>stock_data</code>には<code>ME</code>、<code>lagged_stock_price</code>、<code>R</code>、<code>Re</code>の4列が追加された。列が多いため、第7回と同じく<code>glimpse()</code>で全列を確認する。</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(stock_data)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(stock_data) <span class="co"># 列が多くても、全列の名前・型・値の一部を表示する</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 13
-   year month month_ID firm_ID stock_price   DPS shares_outstanding
-  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt; &lt;fct&gt;         &lt;dbl&gt; &lt;dbl&gt;              &lt;dbl&gt;
-1  2015     1        1 1               954     0            2422000
-2  2015     2        2 1               960     0            2422000
-3  2015     3        3 1              1113     0            2422000
-4  2015     4        4 1              1081     0            2422000
-5  2015     5        5 1              1317     0            2422000
-6  2015     6        6 1              1366    29            2422000
-# ℹ 6 more variables: adjustment_coefficient &lt;dbl&gt;, R_F &lt;dbl&gt;, ME &lt;dbl&gt;,
-#   lagged_stock_price &lt;dbl&gt;, R &lt;dbl&gt;, Re &lt;dbl&gt;</code></pre>
+<pre><code>Rows: 95,040
+Columns: 13
+$ year                   &lt;dbl&gt; 2015, 2015, 2015, 2015, 2015, 2015, 2015, 2015, 2015, 2015, 2015, 2…
+$ month                  &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 1…
+$ month_ID               &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, …
+$ firm_ID                &lt;fct&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1…
+$ stock_price            &lt;dbl&gt; 954, 960, 1113, 1081, 1317, 1366, 1353, 1209, 1291, 1407, 1562, 147…
+$ DPS                    &lt;dbl&gt; 0, 0, 0, 0, 0, 29, 0, 0, 0, 0, 0, 29, 0, 0, 0, 0, 0, 40, 0, 0, 0, 0…
+$ shares_outstanding     &lt;dbl&gt; 2422000, 2422000, 2422000, 2422000, 2422000, 2422000, 2422000, 2422…
+$ adjustment_coefficient &lt;dbl&gt; 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.…
+$ R_F                    &lt;dbl&gt; 6.506826e-04, 5.834099e-04, 6.114423e-04, 6.848180e-04, 7.367713e-0…
+$ ME                     &lt;dbl&gt; 2310588000, 2325120000, 2695686000, 2618182000, 3189774000, 3308452…
+$ lagged_stock_price     &lt;dbl&gt; NA, 954, 960, 1113, 1081, 1317, 1366, 1353, 1209, 1291, 1407, 1562,…
+$ R                      &lt;dbl&gt; NA, 0.006289308, 0.159375000, -0.028751123, 0.218316374, 0.05922551…
+$ Re                     &lt;dbl&gt; NA, 0.005705898, 0.158763558, -0.029435941, 0.217579602, 0.05853011…</code></pre>
 </div>
 </div>
 <p><strong>練習2：</strong> 企業ID 1の2017年6月について、前月末株価、当月末株価、配当、調整係数を取り出し、トータル・リターンを計算しなさい。続いて無リスク金利を差し引き、<code>R</code>列と<code>Re</code>列の値に一致するか確かめる。</p>
@@ -841,7 +843,7 @@ R^e_t = R_t - R_{F,t}
 <p>平均からの偏差を3乗するため、平均より大きい側に極端な値が多いと正、小さい側に多いと負の値を取る。左右対称な正規分布の歪度は0である。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-skewness-12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="三つの分布の比較。左は左裾が長く歪度が負、中央は左右対称で歪度が0、右は右裾が長く歪度が正。" data-fig-align="center">
+<div id="fig-skewness-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="三つの分布の比較。左は左裾が長く歪度が負、中央は左右対称で歪度が0、右は右裾が長く歪度が正。">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-skewness-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-skewness-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="三つの分布の比較。左は左裾が長く歪度が負、中央は左右対称で歪度が0、右は右裾が長く歪度が正。" width="1280">
@@ -865,7 +867,7 @@ R^e_t = R_t - R_{F,t}
 </div>
 </div>
 <p>関数の中では<code>na.rm = TRUE</code>を指定していないため、<code>na.omit()</code>で欠損値を除いたベクトルを渡している。<code>drop_na()</code>はデータフレームに使う関数であり、ベクトルには使えない。</p>
-<p>月次リターンの歪度は約0.507であり、正の値を取る。右裾が長く、大きな値上がりが大きな値下がりよりも起こりやすい分布である。歪度は、株価が予期せず暴落する<strong>クラッシュ・リスク</strong>を測る指標にも応用される。歪度が負で左裾の長い銘柄ほど、投資家が思わぬ大損を被りやすい。</p>
+<p>月次リターンの歪度は約0.507であり、正の値を取る。右裾が長く、大きな値上がりが大きな値下がりよりも起こりやすい分布である。歪度は、株価が予期せず暴落する<strong>クラッシュ・リスク</strong>を測る指標にも応用される。歪度が負で、その絶対値が大きい銘柄ほど、左裾が長く、株価が暴落する可能性が高い。</p>
 </section>
 <section id="尖度" class="level3">
 <h3 class="anchored" data-anchor-id="尖度">3. 尖度</h3>
@@ -876,7 +878,7 @@ R^e_t = R_t - R_{F,t}
 <p>正規分布の尖度は3である。尖度が3を上回る分布は、正規分布と比べて平均の周りで尖り、両裾も厚い。極端な値が正規分布から予想されるより多く現れることを意味する。正規分布の尖度が0になるよう、この値から3を引いたものを尖度と呼ぶこともある。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-kurtosis-12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="分散が同じ二つの分布の密度。実線の正規分布に比べ、破線の分布は中心が高く尖り、両裾が厚い。" data-fig-align="center">
+<div id="fig-kurtosis-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="分散が同じ二つの分布の密度。実線の正規分布に比べ、破線の分布は中心が高く尖り、両裾が厚い。">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-kurtosis-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-kurtosis-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="分散が同じ二つの分布の密度。実線の正規分布に比べ、破線の分布は中心が高く尖り、両裾が厚い。" width="1120">
@@ -914,7 +916,7 @@ R^e_t = R_t - R_{F,t}
 <span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(return_plot)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-return-hist-12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="0付近を中心とする月次リターンのヒストグラム。右側の裾が左側より長く、中心が尖っている。" data-fig-align="center">
+<div id="fig-return-hist-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="0付近を中心とする月次リターンのヒストグラム。右側の裾が左側より長く、中心が尖っている。">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-return-hist-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-return-hist-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="0付近を中心とする月次リターンのヒストグラム。右側の裾が左側より長く、中心が尖っている。" width="1120">
