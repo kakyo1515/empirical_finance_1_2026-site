@@ -291,18 +291,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="作業の準備" class="level2">
 <h2 class="anchored" data-anchor-id="作業の準備">作業の準備</h2>
+<p>第7・8・10回では企業の財務数値を扱ったが、今回は市場で取引される株価と出来高を扱う。銘柄、期間、市場、通貨をそろえたうえで、日付に沿った変化を調べる。まず、次の手順で作業の準備をする。</p>
 <ol type="1">
 <li><code>empirical_finance.Rproj</code>を開く。</li>
 <li><strong>File → New File → R Script</strong>からRスクリプトを新規作成し、<code>script/lesson11.R</code>として保存する。作成済みの場合は、そのファイルを開く。</li>
 <li><code>data</code>と<code>output</code>フォルダを確認し、なければ作成する。通信障害時の実習用に、LETUSから<code>nintendo-2001-2019.rds</code>と<code>mercari-2019-2023.rds</code>をダウンロードし、<code>data</code>フォルダに保存する。</li>
 </ol>
-<p>以下のコードをRスクリプトに順に記述する。第7・8・10回では企業の財務数値を扱ったが、ここでは市場で取引される株価と出来高を扱う。銘柄、期間、市場、通貨をそろえたうえで、日付に沿った変化を調べる。</p>
+<p>以下のコードをRスクリプトに順に記述する。</p>
 </section>
 <section id="chapter-1株式データの入手" class="level2">
 <h2 class="anchored" data-anchor-id="chapter-1株式データの入手">Chapter 1｜株式データの入手</h2>
+<p>本章では、quantmodパッケージを使って株価データを取得する。</p>
 <section id="quantmodパッケージ" class="level3">
 <h3 class="anchored" data-anchor-id="quantmodパッケージ">1. quantmodパッケージ</h3>
-<p><strong>quantmod</strong>は、金融データの取得、加工、作図などに使うパッケージである。<code>getSymbols()</code>によるデータ取得、始値・高値・安値・終値の処理、ローソク足の描画、移動平均などの計算に対応している。ここでは取得と時系列処理を中心に使う。</p>
+<p>まず、株価の取得に使うquantmodパッケージを準備する。<strong>quantmod</strong>は、金融データの取得、加工、作図などに使うパッケージである。<code>getSymbols()</code>によるデータ取得、始値・高値・安値・終値の処理、ローソク足の描画、移動平均などの計算に対応している。ここでは取得と時系列処理を中心に使う。</p>
 <p>未導入の場合は、Consoleで次のコードを一度実行する。</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"quantmod"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
@@ -315,7 +317,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="データ提供元と銘柄コード" class="level3">
 <h3 class="anchored" data-anchor-id="データ提供元と銘柄コード">2. データ提供元と銘柄コード</h3>
-<p><code>getSymbols()</code>は、<code>src</code>で指定した提供元からデータを取得する。代表的な取得先は次のとおりである。</p>
+<p>次に、データの提供元と銘柄コードの指定方法を確認する。<code>getSymbols()</code>は、<code>src</code>で指定した提供元からデータを取得する。代表的な取得先は次のとおりである。</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -354,7 +356,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="期間を指定した株価の取得" class="level3">
 <h3 class="anchored" data-anchor-id="期間を指定した株価の取得">3. 期間を指定した株価の取得</h3>
-<p>株価を取得するときは、銘柄に加えて開始日と終了日を指定し、分析に必要な期間のデータを取り出せる。</p>
+<p>最後に、取得する期間を指定する方法を確認する。株価を取得するときは、銘柄に加えて開始日と終了日を指定し、分析に必要な期間のデータを取り出せる。</p>
 <p>2001年から2019年末までの任天堂の株価を取得する。<code>auto.assign = FALSE</code>とすると、取得結果を自分で付けたオブジェクト名に代入できる。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>nintendo_data <span class="ot">&lt;-</span> <span class="fu">getSymbols</span>(</span>
@@ -459,9 +461,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="chapter-2株価の項目と調整後終値" class="level2">
 <h2 class="anchored" data-anchor-id="chapter-2株価の項目と調整後終値">Chapter 2｜株価の項目と調整後終値</h2>
+<p>本章では、取得した株価データの各列の意味と、調整後終値の仕組みを確認する。</p>
 <section id="株価データの構成" class="level3">
 <h3 class="anchored" data-anchor-id="株価データの構成">1. 株価データの構成</h3>
-<p>株価データには、価格だけでなく出来高や調整後の価格など、役割の異なる項目が含まれる。取得した六つの列の意味を確認しよう。始値・高値・安値・終値の四つをまとめて<strong>OHLC</strong>、日本語では<strong>4本値</strong>（よんほんね）ともいう。</p>
+<p>まず、取得した六つの列の意味を確認する。株価データには、価格だけでなく出来高や調整後の価格など、役割の異なる項目が含まれる。始値・高値・安値・終値の四つをまとめて<strong>OHLC</strong>、日本語では<strong>4本値</strong>（よんほんね）ともいう。</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -503,7 +506,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="価格の調整" class="level3">
 <h3 class="anchored" data-anchor-id="価格の調整">2. 価格の調整</h3>
-<p>Yahoo Financeは、終値<code>Close</code>のほかに、調整後終値<code>Adjusted</code>も提供している。最初と最後の行で、二つの列を比べる。</p>
+<p>次に、終値と調整後終値の違いを確認する。Yahoo Financeは、終値<code>Close</code>のほかに、調整後終値<code>Adjusted</code>も提供している。最初と最後の行で、二つの列を比べる。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># [行, 列]の形で、最初と最後の行のCloseとAdjustedを取り出す</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>nintendo_data[<span class="fu">c</span>(<span class="dv">1</span>, <span class="fu">nrow</span>(nintendo_data)), <span class="fu">c</span>(<span class="st">"Close"</span>, <span class="st">"Adjusted"</span>)]</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
@@ -620,10 +623,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="chapter-3時系列データの処理と可視化" class="level2">
 <h2 class="anchored" data-anchor-id="chapter-3時系列データの処理と可視化">Chapter 3｜時系列データの処理と可視化</h2>
-<p>株価のように、同じ対象を時間の順に観測したデータを<strong>時系列データ</strong>という。Rには時系列データを扱うための専用のデータ型とパッケージがある。本章では、それらを使って株価データを処理し、推移を可視化する。</p>
+<p>本章では、株価データを時系列データとして処理し、推移を可視化する。株価のように、同じ対象を時間の順に観測したデータを<strong>時系列データ</strong>という。Rには時系列データを扱うための専用のデータ型とパッケージがある。</p>
 <section id="xts型と日付インデックス" class="level3">
 <h3 class="anchored" data-anchor-id="xts型と日付インデックス">1. xts型と日付インデックス</h3>
-<p>時系列データでは、値と、その値が観測された日付を対応させて扱う。Rでは、そのためのパッケージとして<strong>zoo</strong>と<strong>xts</strong>がよく使われる。zooは、データに時刻や日付の<strong>インデックス</strong>を付けた時系列のデータ型を提供する。xtsはzooを拡張したパッケージであり、日付による抽出などの機能を加えた<strong>xts型</strong>を提供する。xts型にはzooの関数もそのまま使える。どちらもquantmodを読み込むと自動的に読み込まれるため、追加の<code>library()</code>は不要である。<a href="https://joshuaulrich.github.io/xts/">xts：基本操作</a></p>
+<p>まず、時系列データを扱うためのxts型を説明する。時系列データでは、値と、その値が観測された日付を対応させて扱う。Rでは、そのためのパッケージとして<strong>zoo</strong>と<strong>xts</strong>がよく使われる。zooは、データに時刻や日付の<strong>インデックス</strong>を付けた時系列のデータ型を提供する。xtsはzooを拡張したパッケージであり、日付による抽出などの機能を加えた<strong>xts型</strong>を提供する。xts型にはzooの関数もそのまま使える。どちらもquantmodを読み込むと自動的に読み込まれるため、追加の<code>library()</code>は不要である。<a href="https://joshuaulrich.github.io/xts/">xts：基本操作</a></p>
 <p><code>getSymbols()</code>で取得した株価がどのデータ型か、<code>class()</code>で確認する。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(nintendo_data) <span class="co"># データ型を確認する</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
@@ -653,7 +656,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="xtsオブジェクトの作成と抽出" class="level3">
 <h3 class="anchored" data-anchor-id="xtsオブジェクトの作成と抽出">2. xtsオブジェクトの作成と抽出</h3>
-<p>数値データに日付を対応させると、自分でxtsオブジェクトを作れる。作成後は日付や期間を指定して観測を取り出せるので、まず小さなデータで仕組みを確認する。</p>
+<p>ここでは、小さなデータでxtsオブジェクトを作り、日付や期間を指定して観測を取り出す。数値データに日付を対応させると、自分でxtsオブジェクトを作れる。</p>
 <p>最初に、各行に対応させる日付を用意する。日付を表す文字列は、<code>as.Date()</code>で<strong>Date型</strong>に変換すると、日付としての加算や差の計算に使える。文字列で日付を作り、変換前後の違いを確かめる。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>dates_text <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"2000-01-01"</span>, <span class="st">"2000-01-02"</span>, <span class="st">"2000-01-03"</span>) <span class="co"># 日付を表す文字列</span></span>
@@ -744,7 +747,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="データフレームへの変換と作図" class="level3">
 <h3 class="anchored" data-anchor-id="データフレームへの変換と作図">3. データフレームへの変換と作図</h3>
-<p>quantmodによるローソク足の描画や移動平均の計算など、時系列分析のための多くのパッケージや関数は、xts型のデータをそのまま受け取る。一方、ggplot2は通常データフレームを対象に作図する。そこで作図の前に、xtsを日付列のあるデータフレームに変換する。日付を<code>Date</code>列に取り出し、価格などの列と組み合わせると、これまで学んだggplot2の書き方で株価の推移を描ける。</p>
+<p>次に、xtsオブジェクトをデータフレームに変換し、ggplot2で株価の推移を描く。quantmodによるローソク足の描画や移動平均の計算など、時系列分析のための多くのパッケージや関数は、xts型のデータをそのまま受け取る。一方、ggplot2は通常データフレームを対象に作図する。そこで作図の前に、xtsを日付列のあるデータフレームに変換する。日付を<code>Date</code>列に取り出し、価格などの列と組み合わせると、これまで学んだggplot2の書き方で株価の推移を描ける。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>nintendo_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Date =</span> <span class="fu">as.Date</span>(<span class="fu">index</span>(nintendo_data)), <span class="co"># 日付インデックスをDate型の列にする</span></span>
@@ -822,7 +825,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="図とデータの保存" class="level3">
 <h3 class="anchored" data-anchor-id="図とデータの保存">4. 図とデータの保存</h3>
-<p>時系列データを保存するときは、値だけでなく日付も残し、後から対応を確認できるようにする。ここでは図と、日付列を含むCSVを<code>output</code>フォルダに保存する。</p>
+<p>最後に、図と、日付列を含むCSVを<code>output</code>フォルダに保存する。時系列データを保存するときは、値だけでなく日付も残し、後から対応を確認できるようにする。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"output/nintendo-close.png"</span>, <span class="at">plot =</span> nintendo_plot, <span class="at">width =</span> <span class="dv">7</span>, <span class="at">height =</span> <span class="fl">4.5</span>)</span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(nintendo_df, <span class="st">"output/nintendo-prices.csv"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>

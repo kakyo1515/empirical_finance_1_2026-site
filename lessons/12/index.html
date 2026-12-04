@@ -331,22 +331,23 @@ window.Quarto = {
 </section>
 <section id="作業の準備" class="level2">
 <h2 class="anchored" data-anchor-id="作業の準備">作業の準備</h2>
+<p>第11回では、一銘柄の日次株価を取得し、Yahoo Financeの調整後終値が株式分割と配当を反映した価格であることを確認した。今回は、調整前の月末株価、配当、分割の比率が別々の列に記録された複数企業の月次データを使う。株価と株式数から時価総額を求め、株式分割と配当を自分で反映して月次リターンを計算する。さらに、リターンの分布の特徴を調べ、月次リターンを年次リターンに累積する。まず、次の手順で作業の準備をする。</p>
 <ol type="1">
 <li><code>empirical_finance.Rproj</code>を開く。</li>
 <li>Rスクリプトを新規作成し、<code>script/lesson12.R</code>として保存する。作成済みの場合は、そのファイルを開く。</li>
 <li><a href="../../data/lesson12/data_lesson12.csv" download="data_lesson12.csv">data_lesson12.csv をダウンロード</a>をクリックし、Project内の<code>data</code>フォルダに保存する。図と加工後のデータの保存先として、<code>output</code>フォルダも用意する。</li>
 </ol>
-<p>第11回では、一銘柄の日次株価を取得し、Yahoo Financeの調整後終値が株式分割と配当を反映した価格であることを確認した。今回は、調整前の月末株価、配当、分割の比率が別々の列に記録された複数企業の月次データを使う。株価と株式数から時価総額を求め、株式分割と配当を自分で反映して月次リターンを計算する。さらに、リターンの分布の特徴を調べ、月次リターンを年次リターンに累積する。</p>
-<p>Rスクリプトの先頭でtidyverseを読み込む。</p>
+<p>準備ができたら、Rスクリプトの先頭でtidyverseを読み込む。</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="chapter-1株価データの読み込み" class="level2">
 <h2 class="anchored" data-anchor-id="chapter-1株価データの読み込み">Chapter 1｜株価データの読み込み</h2>
+<p>本章では、月次の株価データを読み込み、リターンの計算に必要な配当と株式分割の記録を確認する。</p>
 <section id="csvの読み込みとデータの概要" class="level3">
 <h3 class="anchored" data-anchor-id="csvの読み込みとデータの概要">1. CSVの読み込みとデータの概要</h3>
-<p>月次の株価データのCSVを読み込み、行数と列数、先頭の行を確認する。</p>
+<p>まず、月次の株価データのCSVを読み込み、行数と列数、先頭の行を確認する。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>stock_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/data_lesson12.csv"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -459,7 +460,7 @@ window.Quarto = {
 </section>
 <section id="配当と発行済株式数" class="level3">
 <h3 class="anchored" data-anchor-id="配当と発行済株式数">2. 配当と発行済株式数</h3>
-<p>企業ID 1の2017年3月から6月までの観測を表示する。</p>
+<p>ここでは、株主の収益に関わる配当と発行済株式数の記録を確認する。企業ID 1の2017年3月から6月までの観測を表示する。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>stock_data <span class="sc">|&gt;</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(firm_ID <span class="sc">==</span> <span class="st">"1"</span>, month_ID <span class="sc">&gt;=</span> <span class="dv">27</span>, month_ID <span class="sc">&lt;=</span> <span class="dv">30</span>) <span class="sc">|&gt;</span> <span class="co"># 2017年3月～6月</span></span>
@@ -493,7 +494,7 @@ window.Quarto = {
 </section>
 <section id="株式分割と調整係数" class="level3">
 <h3 class="anchored" data-anchor-id="株式分割と調整係数">3. 株式分割と調整係数</h3>
-<p>企業ID 1の4月の<code>adjustment_coefficient</code>は1.2であり、株式数の増加が旧1株を新1.2株とする株式分割によることを示している。分割の例として、企業ID 74の2017年5月から8月までの観測も表示する。</p>
+<p>最後に、株式分割の比率を記録した調整係数の読み方を確認する。企業ID 1の4月の<code>adjustment_coefficient</code>は1.2であり、株式数の増加が旧1株を新1.2株とする株式分割によることを示している。分割の例として、企業ID 74の2017年5月から8月までの観測も表示する。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>stock_data <span class="sc">|&gt;</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(firm_ID <span class="sc">==</span> <span class="st">"74"</span>, month_ID <span class="sc">&gt;=</span> <span class="dv">29</span>, month_ID <span class="sc">&lt;=</span> <span class="dv">32</span>) <span class="sc">|&gt;</span> <span class="co"># 2017年5月～8月</span></span>
@@ -524,9 +525,10 @@ window.Quarto = {
 </section>
 <section id="chapter-2時価総額" class="level2">
 <h2 class="anchored" data-anchor-id="chapter-2時価総額">Chapter 2｜時価総額</h2>
+<p>本章では、企業の規模を表す時価総額を計算し、その分布を調べる。</p>
 <section id="時価総額の計算" class="level3">
 <h3 class="anchored" data-anchor-id="時価総額の計算">1. 時価総額の計算</h3>
-<p>株価は一株当たりの価格であり、企業の規模を表さない。Chapter 1の企業ID 74のように、分割によって株価が半分になっても企業の規模は変わらない。企業全体の株式の価値を比べるには、株価に発行済株式数を掛ける。これを<strong>時価総額</strong>といい、Market Equityの略で<strong>ME</strong>と表す。<a href="https://www.jpx.co.jp/glossary/sa/179.html">日本取引所グループ：時価総額</a></p>
+<p>まず、株価と発行済株式数から時価総額を計算する。株価は一株当たりの価格であり、企業の規模を表さない。Chapter 1の企業ID 74のように、分割によって株価が半分になっても企業の規模は変わらない。企業全体の株式の価値を比べるには、株価に発行済株式数を掛ける。これを<strong>時価総額</strong>といい、Market Equityの略で<strong>ME</strong>と表す。<a href="https://www.jpx.co.jp/glossary/sa/179.html">日本取引所グループ：時価総額</a></p>
 <p><span class="math display">\[
 ME_t = P_t N_t
 \]</span></p>
@@ -551,7 +553,7 @@ ME_t = P_t N_t
 </section>
 <section id="時価総額の分布" class="level3">
 <h3 class="anchored" data-anchor-id="時価総額の分布">2. 時価総額の分布</h3>
-<p>企業間の時価総額を比較するには、観測する月をそろえる。異なる月を混ぜると、同じ企業が何度も数えられるため、ここでは<strong>2020年12月</strong>に限定して分布を調べる。横軸を読みやすくするため、時価総額を10億円単位に換算する。</p>
+<p>次に、企業間で時価総額がどのように分布しているかをヒストグラムで確認する。企業間の時価総額を比較するには、観測する月をそろえる。異なる月を混ぜると、同じ企業が何度も数えられるため、ここでは<strong>2020年12月</strong>に限定して分布を調べる。横軸を読みやすくするため、時価総額を10億円単位に換算する。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>market_cap_2020 <span class="ot">&lt;-</span> stock_data <span class="sc">|&gt;</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">2020</span>, month <span class="sc">==</span> <span class="dv">12</span>) <span class="sc">|&gt;</span> <span class="co"># 2020年12月の観測に限る</span></span>
@@ -574,7 +576,7 @@ ME_t = P_t N_t
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">40</span>, <span class="at">boundary =</span> <span class="dv">0</span>, <span class="at">fill =</span> <span class="st">"skyblue"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Market equity (billion JPY)"</span>, <span class="at">y =</span> <span class="st">"Number of firms"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-market-cap-full-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="少数の大企業により右裾が長くなり、多くの企業が左側に集中する時価総額のヒストグラム">
+<div id="fig-market-cap-full-12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="少数の大企業により右裾が長くなり、多くの企業が左側に集中する時価総額のヒストグラム" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-market-cap-full-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-market-cap-full-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="少数の大企業により右裾が長くなり、多くの企業が左側に集中する時価総額のヒストグラム" width="1120">
@@ -611,7 +613,7 @@ ME_t = P_t N_t
 <span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(market_cap_plot)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-market-cap-zoom-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="0から約490.56十億円までを拡大し、小規模企業の集中と右裾の形を示したヒストグラム">
+<div id="fig-market-cap-zoom-12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="0から約490.56十億円までを拡大し、小規模企業の集中と右裾の形を示したヒストグラム" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-market-cap-zoom-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-market-cap-zoom-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="0から約490.56十億円までを拡大し、小規模企業の集中と右裾の形を示したヒストグラム" width="1120">
@@ -657,9 +659,10 @@ ME_t = P_t N_t
 </section>
 <section id="chapter-3リターン" class="level2">
 <h2 class="anchored" data-anchor-id="chapter-3リターン">Chapter 3｜リターン</h2>
+<p>本章では、配当と株式分割を反映して月次リターンを計算する。</p>
 <section id="トータルリターンの計算" class="level3">
 <h3 class="anchored" data-anchor-id="トータルリターンの計算">1. トータル・リターンの計算</h3>
-<p>株式投資の収益には、株価の変化による<strong>キャピタル・ゲイン</strong>と、配当による<strong>インカム・ゲイン</strong>がある。両者を合わせ、前月末の株価で割ったものが<strong>トータル・リターン</strong>（配当込みリターン）である。</p>
+<p>まず、配当と株式分割を反映したトータル・リターンを定義し、Rで計算する。株式投資の収益には、株価の変化による<strong>キャピタル・ゲイン</strong>と、配当による<strong>インカム・ゲイン</strong>がある。両者を合わせ、前月末の株価で割ったものが<strong>トータル・リターン</strong>（配当込みリターン）である。</p>
 <p>株式分割があると、前月末の旧1株は当月末に<span class="math inline">\(a_t\)</span>株となる。<span class="math inline">\(a_t\)</span>は当月の調整係数である。当月末の株価を<span class="math inline">\(P_t\)</span>、一株当たり配当を<span class="math inline">\(D_t\)</span>とすると、旧1株を持っていた株主の当月末の資産は<span class="math inline">\(a_t(P_t+D_t)\)</span>となる。したがって、<span class="math inline">\(t\)</span>月のトータル・リターン<span class="math inline">\(R_t\)</span>は次のように計算できる。</p>
 <p><span id="eq-total-return-12"><span class="math display">\[
 R_t = \frac{(P_t + D_t)\,a_t - P_{t-1}}{P_{t-1}}
@@ -746,7 +749,7 @@ R_t = \frac{(520 + 10) \times 2 - 1{,}000}{1{,}000}
 </section>
 <section id="超過リターンの計算" class="level3">
 <h3 class="anchored" data-anchor-id="超過リターンの計算">2. 超過リターンの計算</h3>
-<p>株式に投資しなくても、預金や短期国債のようにリスクのない運用で一定の収益率を得られる。この収益率を<strong>無リスク金利</strong>という。株式投資の成果は、リスクを取ったことで無リスク金利をどれだけ上回ったかで評価する。トータル・リターンから同じ月の無リスク金利を差し引いたものを、<strong>超過リターン</strong>という。</p>
+<p>次に、トータル・リターンから無リスク金利を差し引いた超過リターンを計算する。株式に投資しなくても、預金や短期国債のようにリスクのない運用で一定の収益率を得られる。この収益率を<strong>無リスク金利</strong>という。株式投資の成果は、リスクを取ったことで無リスク金利をどれだけ上回ったかで評価する。トータル・リターンから同じ月の無リスク金利を差し引いたものを、<strong>超過リターン</strong>という。</p>
 <p><span class="math display">\[
 R^e_t = R_t - R_{F,t}
 \]</span></p>
@@ -807,7 +810,7 @@ R^e_t = R_t - R_{F,t}
 <p>リターンの計算ができたので、続いて探索的データ分析に移ろう。</p>
 <section id="要約統計量" class="level3">
 <h3 class="anchored" data-anchor-id="要約統計量">1. 要約統計量</h3>
-<p>計算した月次リターンの特徴を、要約統計量から調べる。</p>
+<p>まず、計算した月次リターンの特徴を、要約統計量から調べる。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(stock_data<span class="sc">$</span>R)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -831,14 +834,14 @@ R^e_t = R_t - R_{F,t}
 </section>
 <section id="歪度" class="level3">
 <h3 class="anchored" data-anchor-id="歪度">2. 歪度</h3>
-<p>分布が左右対称かどうかは、<strong>歪度</strong>（skewness）で表す。<span class="math inline">\(n\)</span>個のリターン<span class="math inline">\(x_1, x_2, \dots, x_n\)</span>の平均を<span class="math inline">\(\bar{x}\)</span>、標準偏差を<span class="math inline">\(s\)</span>とすると、標本歪度は次のように計算できる。</p>
+<p>次に、分布の形を表す指標の一つである歪度を計算する。分布が左右対称かどうかは、<strong>歪度</strong>（skewness）で表す。<span class="math inline">\(n\)</span>個のリターン<span class="math inline">\(x_1, x_2, \dots, x_n\)</span>の平均を<span class="math inline">\(\bar{x}\)</span>、標準偏差を<span class="math inline">\(s\)</span>とすると、標本歪度は次のように計算できる。</p>
 <p><span class="math display">\[
 \text{歪度} = \frac{1}{n}\sum_{i=1}^{n}\left(\frac{x_i-\bar{x}}{s}\right)^3
 \]</span></p>
 <p>平均からの偏差を3乗するため、平均より大きい側に極端な値が多いと正、小さい側に多いと負の値を取る。左右対称な正規分布の歪度は0である。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-skewness-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="三つの分布の比較。左は左裾が長く歪度が負、中央は左右対称で歪度が0、右は右裾が長く歪度が正。">
+<div id="fig-skewness-12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="三つの分布の比較。左は左裾が長く歪度が負、中央は左右対称で歪度が0、右は右裾が長く歪度が正。" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-skewness-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-skewness-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="三つの分布の比較。左は左裾が長く歪度が負、中央は左右対称で歪度が0、右は右裾が長く歪度が正。" width="1280">
@@ -866,14 +869,14 @@ R^e_t = R_t - R_{F,t}
 </section>
 <section id="尖度" class="level3">
 <h3 class="anchored" data-anchor-id="尖度">3. 尖度</h3>
-<p>分布の中心の尖り具合と裾の厚さは、<strong>尖度</strong>（kurtosis）で表す。標本尖度は、偏差を4乗して次のように計算できる。</p>
+<p>続いて、分布の形を表すもう一つの指標である尖度を計算する。分布の中心の尖り具合と裾の厚さは、<strong>尖度</strong>（kurtosis）で表す。標本尖度は、偏差を4乗して次のように計算できる。</p>
 <p><span class="math display">\[
 \text{尖度} = \frac{1}{n}\sum_{i=1}^{n}\left(\frac{x_i-\bar{x}}{s}\right)^4
 \]</span></p>
 <p>正規分布の尖度は3である。尖度が3を上回る分布は、正規分布と比べて平均の周りで尖り、両裾も厚い。極端な値が正規分布から予想されるより多く現れることを意味する。正規分布の尖度が0になるよう、この値から3を引いたものを尖度と呼ぶこともある。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-kurtosis-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="分散が同じ二つの分布の密度。実線の正規分布に比べ、破線の分布は中心が高く尖り、両裾が厚い。">
+<div id="fig-kurtosis-12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="分散が同じ二つの分布の密度。実線の正規分布に比べ、破線の分布は中心が高く尖り、両裾が厚い。" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-kurtosis-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-kurtosis-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="分散が同じ二つの分布の密度。実線の正規分布に比べ、破線の分布は中心が高く尖り、両裾が厚い。" width="1120">
@@ -911,7 +914,7 @@ R^e_t = R_t - R_{F,t}
 <span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(return_plot)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-return-hist-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="0付近を中心とする月次リターンのヒストグラム。右側の裾が左側より長く、中心が尖っている。">
+<div id="fig-return-hist-12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="0付近を中心とする月次リターンのヒストグラム。右側の裾が左側より長く、中心が尖っている。" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-return-hist-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-return-hist-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="0付近を中心とする月次リターンのヒストグラム。右側の裾が左側より長く、中心が尖っている。" width="1120">
@@ -928,9 +931,10 @@ R^e_t = R_t - R_{F,t}
 </section>
 <section id="chapter-5リターンの累積" class="level2">
 <h2 class="anchored" data-anchor-id="chapter-5リターンの累積">Chapter 5｜リターンの累積</h2>
+<p>本章では、月次リターンを累積して、複数月にわたるリターンを求める。</p>
 <section id="バイアンドホールドリターン" class="level3">
 <h3 class="anchored" data-anchor-id="バイアンドホールドリターン">1. バイ・アンド・ホールド・リターン</h3>
-<p>ここまでは、1か月という単一期間のリターンを扱ってきた。3か月や1年のリターンは、月次リターンを累積して求める。</p>
+<p>まず、複数月にわたるリターンの定義を確認する。ここまでは、1か月という単一期間のリターンを扱ってきた。</p>
 <p>12月末にある銘柄を買い、売買せずに保有し続ける場合を考える。このように、一度投資した後は売買せずに保有し続けた場合のリターンを<strong>バイ・アンド・ホールド・リターン</strong>（buy-and-hold return）という。受け取った配当は、すぐに同じ銘柄に再投資すると考える。</p>
 <p>次の例では、12月末に株価100円で1株を買う。1月末に株価が80円に下がり、10円の配当を受け取る。配当10円を1月末の株価80円で再投資すると、0.125株を追加で買えるため、保有株数は1.125株となる。</p>
 <table class="caption-top table">
@@ -1008,7 +1012,7 @@ R^e_t = R_t - R_{F,t}
 </section>
 <section id="年次リターンの計算" class="level3">
 <h3 class="anchored" data-anchor-id="年次リターンの計算">2. 年次リターンの計算</h3>
-<p><a href="#eq-annual-return-12" class="quarto-xref">式&nbsp;<span>2</span></a> に従い、各企業の年次リターンを計算する。<code>group_by()</code>に<code>firm_ID</code>と<code>year</code>の二つを指定すると、企業と年の組み合わせごとにグループ化される。<code>prod()</code>は、ベクトルのすべての要素の積を求める関数である。</p>
+<p>ここでは、Rで各企業・各年の年次リターンを計算する。<a href="#eq-annual-return-12" class="quarto-xref">式&nbsp;<span>2</span></a> に従い、各企業の年次リターンを計算する。<code>group_by()</code>に<code>firm_ID</code>と<code>year</code>の二つを指定すると、企業と年の組み合わせごとにグループ化される。<code>prod()</code>は、ベクトルのすべての要素の積を求める関数である。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>annual_stock_data <span class="ot">&lt;-</span> stock_data <span class="sc">|&gt;</span></span>
 <span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(firm_ID, year) <span class="sc">|&gt;</span> <span class="co"># 企業と年の組み合わせごとに集計する</span></span>
@@ -1062,7 +1066,7 @@ R^e_t = R_t - R_{F,t}
 </section>
 <section id="加工後のデータと図の保存" class="level3">
 <h3 class="anchored" data-anchor-id="加工後のデータと図の保存">3. 加工後のデータと図の保存</h3>
-<p>次回は、今回計算したリターンと時価総額を使って分析を進める。<code>ME</code>、<code>R</code>、<code>Re</code>を追加した月次の表、年次リターンの表、時価総額のヒストグラムを保存する。</p>
+<p>最後に、次回の分析で使うデータと図を保存する。<code>ME</code>、<code>R</code>、<code>Re</code>を追加した月次の表、年次リターンの表、時価総額のヒストグラムを保存する。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(stock_data, <span class="st">"output/stock-data-with-returns.csv"</span>)</span>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(annual_stock_data, <span class="st">"output/annual-stock-data.csv"</span>)</span>
