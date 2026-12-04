@@ -588,8 +588,8 @@ ME_t = P_t N_t
 </div>
 </div>
 </div>
-<p>時価総額の分布は右に長い裾を持ち、大半の企業が一番左の棒に集まっている。全範囲を一度に示すと、この部分の違いが見えにくい。</p>
-<p><code>quantile()</code>は分位点を求める関数である。<code>probs = 0.95</code>とすると、値を小さい順に並べたときの95%の位置に対応する値を求める。</p>
+<p>時価総額の分布は右に長い裾を持ち、大半の企業が一番左の棒に集まっている。これは、ごく一部の企業の時価総額が極端に大きいためである。上の<code>summary()</code>の結果では、最大値は約27,339（約27.3兆円）であり、中央値の約27.9のおよそ1,000倍である。<code>bins = 40</code>と指定すると、横軸の0から最大値までが棒40本に分けられるため、棒一本の幅は約701（約7,010億円）になる。1,363社のうち1,316社がこの一番左の棒に入るため、大半の企業の間の違いは図から読み取れない。</p>
+<p>そこで、大半の企業が収まる範囲に横軸を絞って拡大する。ここでは、時価総額の大きい上位5%の企業を表示範囲から外し、小さい順に並べて95%の位置にある値までを表示する。この値を<strong>95%分位点</strong>という。分位点は<code>quantile()</code>で求められ、<code>probs = 0.95</code>と指定すると95%分位点を返す。なお、<code>summary()</code>が表示した<code>1st Qu.</code>、<code>Median</code>、<code>3rd Qu.</code>は、それぞれ25%、50%、75%分位点である。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>me_95 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(market_cap_2020<span class="sc">$</span>ME_billion, <span class="at">probs =</span> <span class="fl">0.95</span>) <span class="co"># 小さい順に並べて95%の位置の値</span></span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>me_95</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
