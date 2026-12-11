@@ -71,6 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
+<link href="../../lessons/13/index.html" rel="next">
 <link href="../../lessons/11/index.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -252,6 +253,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../../lessons/12/index.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">第12回：株式データ分析 II</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/13/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第13回：株式データ分析 III</span></a>
   </div>
 </li>
     </ul>
@@ -575,7 +582,7 @@ ME_t = P_t N_t
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">40</span>, <span class="at">boundary =</span> <span class="dv">0</span>, <span class="at">fill =</span> <span class="st">"skyblue"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Market equity (billion JPY)"</span>, <span class="at">y =</span> <span class="st">"Number of firms"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-market-cap-full-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="少数の大企業により右裾が長くなり、多くの企業が左側に集中する時価総額のヒストグラム">
+<div id="fig-market-cap-full-12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="少数の大企業により右裾が長くなり、多くの企業が左側に集中する時価総額のヒストグラム" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-market-cap-full-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-market-cap-full-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="少数の大企業により右裾が長くなり、多くの企業が左側に集中する時価総額のヒストグラム" width="1120">
@@ -612,7 +619,7 @@ ME_t = P_t N_t
 <span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(market_cap_plot)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-market-cap-zoom-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="0から約490.56十億円までを拡大し、小規模企業の集中と右裾の形を示したヒストグラム">
+<div id="fig-market-cap-zoom-12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="0から約490.56十億円までを拡大し、小規模企業の集中と右裾の形を示したヒストグラム" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-market-cap-zoom-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-market-cap-zoom-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="0から約490.56十億円までを拡大し、小規模企業の集中と右裾の形を示したヒストグラム" width="1120">
@@ -843,7 +850,7 @@ $ Re                     &lt;dbl&gt; NA, 0.005705898, 0.158763558, -0.029435941,
 <p>平均からの偏差を3乗するため、平均より大きい側に極端な値が多いと正、小さい側に多いと負の値を取る。左右対称な正規分布の歪度は0である。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-skewness-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="三つの分布の比較。左は左裾が長く歪度が負、中央は左右対称で歪度が0、右は右裾が長く歪度が正。">
+<div id="fig-skewness-12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="三つの分布の比較。左は左裾が長く歪度が負、中央は左右対称で歪度が0、右は右裾が長く歪度が正。" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-skewness-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-skewness-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="三つの分布の比較。左は左裾が長く歪度が負、中央は左右対称で歪度が0、右は右裾が長く歪度が正。" width="1280">
@@ -878,7 +885,7 @@ $ Re                     &lt;dbl&gt; NA, 0.005705898, 0.158763558, -0.029435941,
 <p>正規分布の尖度は3である。尖度が3を上回る分布は、正規分布と比べて平均の周りで尖り、両裾も厚い。極端な値が正規分布から予想されるより多く現れることを意味する。正規分布の尖度が0になるよう、この値から3を引いたものを尖度と呼ぶこともある。</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-kurtosis-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="分散が同じ二つの分布の密度。実線の正規分布に比べ、破線の分布は中心が高く尖り、両裾が厚い。">
+<div id="fig-kurtosis-12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="分散が同じ二つの分布の密度。実線の正規分布に比べ、破線の分布は中心が高く尖り、両裾が厚い。" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-kurtosis-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-kurtosis-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="分散が同じ二つの分布の密度。実線の正規分布に比べ、破線の分布は中心が高く尖り、両裾が厚い。" width="1120">
@@ -916,7 +923,7 @@ $ Re                     &lt;dbl&gt; NA, 0.005705898, 0.158763558, -0.029435941,
 <span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(return_plot)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-return-hist-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="0付近を中心とする月次リターンのヒストグラム。右側の裾が左側より長く、中心が尖っている。">
+<div id="fig-return-hist-12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="0付近を中心とする月次リターンのヒストグラム。右側の裾が左側より長く、中心が尖っている。" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-return-hist-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-return-hist-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="0付近を中心とする月次リターンのヒストグラム。右側の裾が左側より長く、中心が尖っている。" width="1120">
@@ -1489,6 +1496,9 @@ $ Re                     &lt;dbl&gt; NA, 0.005705898, 0.158763558, -0.029435941,
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../../lessons/13/index.html" class="pagination-link" aria-label="第13回：株式データ分析 III">
+        <span class="nav-page-text">第13回：株式データ分析 III</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->
