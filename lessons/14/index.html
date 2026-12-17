@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>第14回：株式データ分析 IV – 応用ファイナンス1</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../lessons/15/index.html" rel="next">
+<link href="../../lessons/13/index.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37294f0e61b532b0f7ebd5ccc0471b30.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-afd81b39e0e446b1a6488825c84655b2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../lessons/14/index.html">第14回：株式データ分析 IV</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">応用ファイナンス1</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="サーチ"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ガイダンス</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/01/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第1回：Rの基本操作 I</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第2回：Rの基本操作 II</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/03/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第3回：Rの基本操作 III</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第4回：Rの基本操作 IV</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/05/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第5回：Rの基本操作：演習</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/06/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第6回：tidyverse流による財務・株式データ分析</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/07/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第7回：財務データ分析 I</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/08/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第8回：財務データ分析 II</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/09/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第9回：休講</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/10/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第10回：財務データ分析 III</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/11/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第11回：株式データ分析 I</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/12/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第12回：株式データ分析 II</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/13/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第13回：株式データ分析 III</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/14/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">第14回：株式データ分析 IV</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/15/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第15回：最終レポート</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul>
+  <li><a href="#到達目標" id="toc-到達目標" class="nav-link active" data-scroll-target="#到達目標">到達目標</a></li>
+  <li><a href="#作業の準備" id="toc-作業の準備" class="nav-link" data-scroll-target="#作業の準備">作業の準備</a></li>
+  <li><a href="#chapter-1線形回帰モデル" id="toc-chapter-1線形回帰モデル" class="nav-link" data-scroll-target="#chapter-1線形回帰モデル">Chapter 1｜線形回帰モデル</a>
+  <ul class="collapse">
+  <li><a href="#簿価時価比率とリターン" id="toc-簿価時価比率とリターン" class="nav-link" data-scroll-target="#簿価時価比率とリターン">1. 簿価時価比率とリターン</a></li>
+  <li><a href="#散布図と回帰直線" id="toc-散布図と回帰直線" class="nav-link" data-scroll-target="#散布図と回帰直線">2. 散布図と回帰直線</a></li>
+  <li><a href="#回帰モデルと最小二乗法" id="toc-回帰モデルと最小二乗法" class="nav-link" data-scroll-target="#回帰モデルと最小二乗法">3. 回帰モデルと最小二乗法</a></li>
+  <li><a href="#係数の検定" id="toc-係数の検定" class="nav-link" data-scroll-target="#係数の検定">4. 係数の検定</a></li>
+  <li><a href="#決定係数" id="toc-決定係数" class="nav-link" data-scroll-target="#決定係数">5. 決定係数</a></li>
+  <li><a href="#全サンプルでの推定" id="toc-全サンプルでの推定" class="nav-link" data-scroll-target="#全サンプルでの推定">6. 全サンプルでの推定</a></li>
+  </ul></li>
+  <li><a href="#chapter-2対数回帰モデル" id="toc-chapter-2対数回帰モデル" class="nav-link" data-scroll-target="#chapter-2対数回帰モデル">Chapter 2｜対数回帰モデル</a>
+  <ul class="collapse">
+  <li><a href="#傾きが一定でない関係" id="toc-傾きが一定でない関係" class="nav-link" data-scroll-target="#傾きが一定でない関係">1. 傾きが一定でない関係</a></li>
+  <li><a href="#線形対数モデルの推定" id="toc-線形対数モデルの推定" class="nav-link" data-scroll-target="#線形対数モデルの推定">2. 線形・対数モデルの推定</a></li>
+  <li><a href="#対数をとるモデルの読み方" id="toc-対数をとるモデルの読み方" class="nav-link" data-scroll-target="#対数をとるモデルの読み方">3. 対数をとるモデルの読み方</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">第14回：株式データ分析 IV</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="到達目標" class="level2">
+<h2 class="anchored" data-anchor-id="到達目標">到達目標</h2>
+<ul>
+<li>回帰分析の考え方を理解できる。</li>
+<li>線形回帰モデルの仕組みを理解し、係数の検定と決定係数から推定結果を読み取れる。</li>
+<li>対数回帰モデルを用いる理由を理解し、係数を変化率で解釈できる。</li>
+<li>Rを用いて線形回帰モデルと対数回帰モデルを推定できる。</li>
+</ul>
+</section>
+<section id="作業の準備" class="level2">
+<h2 class="anchored" data-anchor-id="作業の準備">作業の準備</h2>
+<p>前回は、一つの変数の平均が0と異なるかを検定した。今回は、二つの変数の関係を<strong>線形回帰</strong>で調べる。例として、簿価時価比率が高い企業ほど、その後のリターンが高いかを検証する。まず、次の手順で作業の準備をする。</p>
+<ol type="1">
+<li><code>empirical_finance.Rproj</code>を開く。</li>
+<li>Rスクリプトを新規作成し、<code>script/lesson14.R</code>として保存する。</li>
+<li>今回は、第13回で<code>output</code>フォルダに保存した<code>annual-data.csv</code>を読み込む。保存していない場合は、<a href="../../data/lesson14/annual-data.csv" download="annual-data.csv">annual-data.csv をダウンロード</a>をクリックし、<code>output</code>フォルダに保存する。</li>
+</ol>
+<p><strong>broom</strong>は、回帰などの推定結果を、tidyverseで扱いやすい表に変換するパッケージである。未導入の場合は、Consoleで一度インストールする。</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"broom"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Rスクリプトでは、パッケージと第13回のデータを読み込む。</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom) <span class="co"># 回帰の推定結果を表に整理する</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>annual_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"output/annual-data.csv"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="chapter-1線形回帰モデル" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-1線形回帰モデル">Chapter 1｜線形回帰モデル</h2>
+<p>本章では、前年末の簿価時価比率と当年の超過リターンを例に、二つの変数の関係を直線で表す線形回帰モデルを学ぶ。まず8社の小さな標本で考え方と推定結果の読み方を確かめ、最後に全サンプルで同じ回帰を推定する。</p>
+<section id="簿価時価比率とリターン" class="level3">
+<h3 class="anchored" data-anchor-id="簿価時価比率とリターン">1. 簿価時価比率とリターン</h3>
+<p>まず、分析に使う変数として、前年末の簿価時価比率を作成する。<strong>簿価時価比率</strong>（BE/ME）は、株主資本の簿価<code>BE</code>を時価総額<code>ME</code>で割った値である。BE/MEが高い株式は、会計上の純資産に比べて株価が割安であり、<strong>バリュー株</strong>と呼ばれる。FamaとFrench（1992）は、1963～1990年の米国株式を対象に、毎年、BE/MEの大きさで株式を10のグループに分け、グループごとに翌年の月次リターンの平均を比べた。BE/MEが最も低いグループの平均リターンは月0.30%であったのに対し、最も高いグループでは月1.83%であり、BE/MEが高いグループほど平均リターンが高かった。この現象は<strong>バリュー効果</strong>と呼ばれ、日本の株式市場でも確認されている（Chan, Hamao and Lakonishok, 1991）。FamaとFrench（1993）は、この結果をもとに、BE/MEを株式リターンを説明する要因の一つとして取り入れた3ファクター・モデルを提案した。</p>
+<p>ここでは、「前年末のBE/MEが高い企業ほど、当年の超過リターンが高いか」を調べる。まず、企業ごとに前年末のBE/MEを計算する。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>regression_data <span class="ot">&lt;-</span> annual_data <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(firm_ID, year) <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(firm_ID) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">lagged_BEME =</span> lagged_BE <span class="sc">/</span> <span class="fu">lag</span>(ME)) <span class="sc">|&gt;</span> <span class="co"># 前年末のBE÷前年末のME</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>lagged_BE</code>は前年末の株主資本、<code>lag(ME)</code>は同じ企業の前年末の時価総額であり、どちらも百万円単位である。各年の行では、説明に使うBE/MEと、説明される超過リターンが次のように対応する。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>年の行</th>
+<th><code>lagged_BEME</code></th>
+<th><code>Re</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2016年</td>
+<td>2015年末のBE ÷ 2015年末のME</td>
+<td>2015年12月末から2016年12月末までの超過リターン</td>
+</tr>
+</tbody>
+</table>
+<p>BE/MEは、リターンを測り始める前年末に分かっている値である。第13回で学んだ先読みバイアスを避けるため、説明に使う変数は、結果より前の時点の値とする。</p>
+</section>
+<section id="散布図と回帰直線" class="level3">
+<h3 class="anchored" data-anchor-id="散布図と回帰直線">2. 散布図と回帰直線</h3>
+<p>ここでは、作成したBE/MEと超過リターンの関係を、散布図で目で確かめる。点が見やすいよう、まず2016年の企業ID 1～10に絞る。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>small_sample <span class="ot">&lt;-</span> regression_data <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">2016</span>, firm_ID <span class="sc">&lt;=</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(firm_ID, year, Re, lagged_BEME) <span class="sc">|&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>() <span class="co"># 欠損値を含む企業を除く</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>small_sample</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 4
+  firm_ID  year      Re lagged_BEME
+    &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;       &lt;dbl&gt;
+1       2  2016  0.375        0.258
+2       3  2016  0.375        1.33 
+3       4  2016 -0.186        0.846
+4       5  2016  0.208        2.45 
+5       6  2016  0.112        1.39 
+6       7  2016 -0.0522       0.804
+7       9  2016  0.435        3.05 
+8      10  2016  0.155        2.61 </code></pre>
+</div>
+</div>
+<p>企業ID 1と8は欠損値を含むため除かれ、8社が残る。横軸に前年末のBE/ME、縦軸に当年の超過リターンをとり、散布図を描く。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(small_sample, <span class="fu">aes</span>(<span class="at">x =</span> lagged_BEME, <span class="at">y =</span> Re)) <span class="sc">+</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 点の並びに最もよく当てはまる直線を重ねる。se = FALSEで帯を描かない</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">formula =</span> y <span class="sc">~</span> x, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">colour =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"BE/ME at the end of the previous year"</span>, <span class="at">y =</span> <span class="st">"Excess return"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-beme-small-14" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="8社の散布図と回帰直線。点はおおむね右上がりに並び、赤い回帰直線も右上がりである。">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-beme-small-14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-beme-small-14-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="8社の散布図と回帰直線。点はおおむね右上がりに並び、赤い回帰直線も右上がりである。" width="1120">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-beme-small-14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;1: 前年末のBE/MEと当年の超過リターン（2016年、8社）
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>点はおおむね右上がりに並ぶ。<code>geom_smooth(method = "lm")</code>が描いた赤い直線を、<strong>回帰直線</strong>という。</p>
+</section>
+<section id="回帰モデルと最小二乗法" class="level3">
+<h3 class="anchored" data-anchor-id="回帰モデルと最小二乗法">3. 回帰モデルと最小二乗法</h3>
+<p>ここでは、散布図に引いた回帰直線がどのように求められるかを確認し、<code>lm()</code>で推定する。回帰直線は、次の<strong>線形回帰モデル</strong>を推定したものである。</p>
+<p><span class="math display">\[
+Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i
+\]</span></p>
+<p><span class="math inline">\(Y_i\)</span>を<strong>被説明変数</strong>、<span class="math inline">\(X_i\)</span>を<strong>説明変数</strong>という。ここでは、<span class="math inline">\(Y_i\)</span>が超過リターン<code>Re</code>、<span class="math inline">\(X_i\)</span>が前年末のBE/ME<code>lagged_BEME</code>である。<span class="math inline">\(\beta_0\)</span>は切片、<span class="math inline">\(\beta_1\)</span>は傾きであり、これらを<strong>回帰係数</strong>という。<span class="math inline">\(\varepsilon_i\)</span>は、直線では説明できない部分であり、<strong>誤差項</strong>という。</p>
+<p>今回の例に当てはめると、回帰モデルは次のように書ける。</p>
+<p><span class="math display">\[
+\underbrace{R^e_{i,t}}_{Y_i} = \beta_0 + \beta_1 \underbrace{\mathit{BE/ME}_{i,t-1}}_{X_i} + \underbrace{\varepsilon_{i,t}}_{\varepsilon_i}
+\]</span></p>
+<p><span class="math inline">\(R^e_{i,t} = R_{i,t} - R_{F,t}\)</span>は企業<span class="math inline">\(i\)</span>の<span class="math inline">\(t\)</span>年の超過リターン、<span class="math inline">\(\mathit{BE/ME}_{i,t-1}\)</span>は前年末（<span class="math inline">\(t-1\)</span>年末）のBE/MEであり、添字の<span class="math inline">\(i\)</span>は<code>firm_ID</code>に当たる。</p>
+<p>誤差項については、前年末のBE/MEが与えられたときの期待値が0であると仮定する。このように、ある変数の値が与えられたときの期待値を<strong>条件付き期待値</strong>という。</p>
+<p><span class="math display">\[
+\mathrm{E}[\varepsilon_{i,t} \mid \mathit{BE/ME}_{i,t-1}] = 0
+\]</span></p>
+<p>この仮定の下で、回帰モデルの両辺について、前年末のBE/MEを与えたときの条件付き期待値をとると、次のようになる。</p>
+<p><span class="math display">\[
+\mathrm{E}[R^e_{i,t} \mid \mathit{BE/ME}_{i,t-1}] = \beta_0 + \beta_1 \mathit{BE/ME}_{i,t-1}
+\]</span></p>
+<p>超過リターンの期待値を<strong>リスクプレミアム</strong>という。左辺は、前年末のBE/MEが与えられたときの、企業<span class="math inline">\(i\)</span>の<span class="math inline">\(t\)</span>年のリスクプレミアムである。回帰モデルは、個々の超過リターンではなく、BE/MEに応じた超過リターンの平均的な動きを説明している。</p>
+<p>回帰係数は直接観測できないため、データから推定する。推定した係数を<span class="math inline">\(\hat\beta_0\)</span>、<span class="math inline">\(\hat\beta_1\)</span>と書く。実際の値<span class="math inline">\(Y_i\)</span>と、直線上の値<span class="math inline">\(\hat\beta_0 + \hat\beta_1 X_i\)</span>との差を<strong>残差</strong>という。残差の二乗の合計が最も小さくなるように係数を選ぶ方法を、<strong>最小二乗法</strong>（OLS）という。</p>
+<p><span class="math display">\[
+\min_{\hat\beta_0,\,\hat\beta_1}\sum_{i=1}^{n}\left\{Y_i-(\hat\beta_0+\hat\beta_1X_i)\right\}^2
+\]</span></p>
+<p>Rでは<code>lm()</code>で推定する。<code>~</code>の左に被説明変数、右に説明変数を書き、<code>data</code>に表を指定する。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>small_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Re <span class="sc">~</span> lagged_BEME, <span class="at">data =</span> small_sample)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>small_model</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = Re ~ lagged_BEME, data = small_sample)
+
+Coefficients:
+(Intercept)  lagged_BEME  
+    0.05655      0.07611  </code></pre>
+</div>
+</div>
+<p>切片の推定値は約0.057、傾きの推定値は約0.076である。前年末のBE/MEが1高い企業は、当年の超過リターンが平均的に約0.076、すなわち約7.6%ポイント高いことを表す。</p>
+</section>
+<section id="係数の検定" class="level3">
+<h3 class="anchored" data-anchor-id="係数の検定">4. 係数の検定</h3>
+<p>ここでは、推定した傾きが0と異なるかを検定する。<code>small_model</code>を表示すると、係数の推定値だけが示される。傾きの推定値は正であるが、第13回の平均と同じく、これも標本から計算した推定値である。8社という少ない標本では、真の傾きが0でも、偶然この程度の値が得られる可能性がある。</p>
+<p>そこで、係数が0という帰無仮説を検定する。broomの<code>tidy()</code>は、係数ごとの推定結果を表にする。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(small_model) <span class="co"># 係数ごとの推定結果を表にする</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 5
+  term        estimate std.error statistic p.value
+  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
+1 (Intercept)   0.0565    0.155      0.365   0.728
+2 lagged_BEME   0.0761    0.0840     0.906   0.400</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>列</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>term</code></td>
+<td>係数の名前。<code>(Intercept)</code>は切片</td>
+</tr>
+<tr class="even">
+<td><code>estimate</code></td>
+<td>係数の推定値</td>
+</tr>
+<tr class="odd">
+<td><code>std.error</code></td>
+<td>推定値の標準誤差</td>
+</tr>
+<tr class="even">
+<td><code>statistic</code></td>
+<td>係数が0という帰無仮説に対するt値。<code>estimate ÷ std.error</code></td>
+</tr>
+<tr class="odd">
+<td><code>p.value</code></td>
+<td>p値</td>
+</tr>
+</tbody>
+</table>
+<p>t値とp値の考え方は、第13回の<code>t.test()</code>と同じである。<code>lagged_BEME</code>の係数の推定値は約0.076であるが、p値は約0.40であり、有意水準5%で帰無仮説は棄却されない。8社のデータからは、BE/MEとリターンの関係が偶然の結果ではないとはいえない。<a href="https://broom.tidymodels.org/reference/tidy.lm.html">broom：tidy.lm()</a></p>
+</section>
+<section id="決定係数" class="level3">
+<h3 class="anchored" data-anchor-id="決定係数">5. 決定係数</h3>
+<p>ここでは、モデル全体が超過リターンの変動をどの程度説明できているかを、<code>glance()</code>で確認する。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glance</span>(small_model) <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(r.squared, adj.r.squared, nobs) <span class="co"># 主な列だけを表示する</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  r.squared adj.r.squared  nobs
+      &lt;dbl&gt;         &lt;dbl&gt; &lt;int&gt;
+1     0.120       -0.0263     8</code></pre>
+</div>
+</div>
+<p><code>r.squared</code>は<strong>決定係数</strong><span class="math inline">\(R^2\)</span>であり、被説明変数の変動のうち、モデルで説明できる割合を表す。0から1の値をとり、1に近いほど当てはまりがよい。<code>adj.r.squared</code>は、説明変数の数を考慮して調整した<strong>自由度調整済み決定係数</strong>、<code>nobs</code>は観測数である。</p>
+<p>ここでは<span class="math inline">\(R^2\)</span>は約0.12であり、超過リターンの変動の約12%をBE/MEで説明している。自由度調整済み決定係数は負となり、8社のデータではモデルの当てはまりはよくない。</p>
+</section>
+<section id="全サンプルでの推定" class="level3">
+<h3 class="anchored" data-anchor-id="全サンプルでの推定">6. 全サンプルでの推定</h3>
+<p>8社のデータでは、BE/MEとリターンに関係があるとはいえなかった。ここでは、全企業・全年の観測を使って同じ回帰を推定し、8社のときの結果と比べる。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>full_sample <span class="ot">&lt;-</span> regression_data <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(Re, lagged_BEME) <span class="co"># 回帰に使う列が欠損した行を除く</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(full_sample)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 6404</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>full_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Re <span class="sc">~</span> lagged_BEME, <span class="at">data =</span> full_sample)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(full_model)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 5
+  term        estimate std.error statistic  p.value
+  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+1 (Intercept)   0.0222   0.00900      2.47 1.36e- 2
+2 lagged_BEME   0.0978   0.00707     13.8  7.57e-43</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glance</span>(full_model) <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(r.squared, adj.r.squared, nobs)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  r.squared adj.r.squared  nobs
+      &lt;dbl&gt;         &lt;dbl&gt; &lt;int&gt;
+1    0.0290        0.0288  6404</code></pre>
+</div>
+</div>
+<p>観測数は6,404である。傾きの推定値は約0.098、t値は約13.8であり、p値はほぼ0である。前年末のBE/MEが高い企業ほど当年の超過リターンが高いという関係は、有意水準1%でも0と区別できる。</p>
+<p>傾きの標準誤差は、8社のときの約0.084から約0.007へ小さくなった。傾きが0という帰無仮説に対するt値は、次の式で計算される。</p>
+<p><span class="math display">\[
+t = \frac{\hat\beta_1 - 0}{\sqrt{\hat\sigma^2 \big/ \left((n-1)\, s_X^2\right)}}
+\]</span></p>
+<p><span class="math inline">\(\hat\beta_1\)</span>は傾きの推定値、<span class="math inline">\(\hat\sigma^2\)</span>は残差の分散、<span class="math inline">\(n\)</span>は観測数、<span class="math inline">\(s_X^2\)</span>は説明変数（BE/ME）の標本分散であり、分母が傾きの標準誤差である。第13回のt値の式<span class="math inline">\((\bar{x} - \mu_0)/\sqrt{s^2/n}\)</span>と同じく、観測数<span class="math inline">\(n\)</span>が分母の中で分散を割っているため、観測数が多いほど標準誤差は小さくなる。同じ程度の傾きでも、観測数が多ければt値は大きくなり、0との違いを判断できる。</p>
+<p>全サンプルの結果を踏まえると、8社で有意でなかったのは、観測数が少なく標準誤差が大きかったためと考えられる。観測数が少ないと、実際には関係があっても有意にならないことがある。関係の有無は、十分な観測数のデータで判断する。</p>
+<p>一方、<span class="math inline">\(R^2\)</span>は約0.03にとどまる。BE/MEは平均的なリターンの違いを説明するが、個々の企業のリターンの変動の大部分は説明できない。係数が有意であることと、モデルの当てはまりがよいことは、別の問題である。</p>
+</section>
+</section>
+<section id="chapter-2対数回帰モデル" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-2対数回帰モデル">Chapter 2｜対数回帰モデル</h2>
+<p>本章では、線形回帰モデルが置いている前提を確認し、説明変数の対数をとった対数回帰モデルを学ぶ。BE/MEとリターンの関係に当てはめて推定し、係数の読み方を式から確かめる。</p>
+<section id="傾きが一定でない関係" class="level3">
+<h3 class="anchored" data-anchor-id="傾きが一定でない関係">1. 傾きが一定でない関係</h3>
+<p>ここでは、線形回帰モデルの前提と、それが当てはまらない場合の対処法を確認する。Chapter 1の線形回帰モデル<span class="math inline">\(Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i\)</span>では、<span class="math inline">\(X_i\)</span>が1増えたときの<span class="math inline">\(Y_i\)</span>の変化は、<span class="math inline">\(X_i\)</span>の値にかかわらず常に<span class="math inline">\(\beta_1\)</span>である。しかし、会計・ファイナンスのデータでは、<span class="math inline">\(X_i\)</span>が1増えたときの<span class="math inline">\(Y_i\)</span>への影響が、<span class="math inline">\(X_i\)</span>の値によって異なる場合もある。</p>
+<p>このような非線形な関係を線形回帰モデルで扱うために、次の二つの方法がよく用いられる。一つは、<span class="math inline">\(X_i\)</span>に加えて<span class="math inline">\(X_i^2\)</span>や<span class="math inline">\(X_i^3\)</span>を説明変数に加える<strong>多項式回帰</strong>である。もう一つは、<span class="math inline">\(X_i\)</span>や<span class="math inline">\(Y_i\)</span>、あるいはその両方の自然対数をとる<strong>対数回帰</strong>である。本章では対数回帰を扱う。<span class="math inline">\(Y_i\)</span>はそのままで、<span class="math inline">\(X_i\)</span>だけ対数をとったモデルを<strong>線形・対数モデル</strong>という。</p>
+<p><span class="math display">\[
+Y_i = \beta_0 + \beta_1 \log(X_i) + \varepsilon_i
+\]</span></p>
+<p>BE/MEとリターンの関係にこのモデルを用いる理由を考えるため、まず、全サンプルのBE/MEの分布を確認する。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(full_sample<span class="sc">$</span>lagged_BEME)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+0.04775 0.60263 0.94991 1.08617 1.42086 4.67614 </code></pre>
+</div>
+</div>
+<p>BE/MEは0.05から4.68まで広がり、平均が中央値を上回る右に裾の長い分布である。BE/MEが0.5の企業と4.5の企業とで、BE/MEが1上がったときの超過リターンの上昇幅が同じであるとは考えにくい。BE/MEがすでに高いバリュー株では、BE/MEがさらに1上がっても、リターンへの影響は小さくなると考えるのが自然である。すなわち、<span class="math inline">\(X_i\)</span>が大きくなるほど、<span class="math inline">\(X_i\)</span>が<span class="math inline">\(Y_i\)</span>に及ぼす影響は逓減する。このため、BE/MEとリターンの関係の分析では、線形・対数モデルがよく用いられる。第7回で売上高の対数をとったように、値の幅が大きい正の変数では、対数をとることが多い。</p>
+</section>
+<section id="線形対数モデルの推定" class="level3">
+<h3 class="anchored" data-anchor-id="線形対数モデルの推定">2. 線形・対数モデルの推定</h3>
+<p>ここでは、線形・対数モデルを推定し、傾きの読み方を条件付き期待値から確かめる。</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>log_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Re <span class="sc">~</span> <span class="fu">log</span>(lagged_BEME), <span class="at">data =</span> full_sample) <span class="co"># 説明変数だけ対数をとる</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(log_model)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 5
+  term             estimate std.error statistic   p.value
+  &lt;chr&gt;               &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
+1 (Intercept)        0.139    0.00476      29.2 9.58e-176
+2 log(lagged_BEME)   0.0931   0.00710      13.1 9.98e- 39</code></pre>
+</div>
+</div>
+<p>傾きの推定値は約0.093である。この係数の意味を考えるため、<span class="math inline">\(X_i = X\)</span>のときと、<span class="math inline">\(X\)</span>から<span class="math inline">\(\Delta X\)</span>だけ増えたときの、<span class="math inline">\(Y_i\)</span>の条件付き期待値を比べる。</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathrm{E}[Y_i \mid X_i = X] &amp;= \beta_0 + \beta_1 \log(X) \\
+\mathrm{E}[Y_i \mid X_i = X + \Delta X] &amp;= \beta_0 + \beta_1 \log(X + \Delta X)
+\end{aligned}
+\]</span></p>
+<p>下の式から上の式を引き、その変化を<span class="math inline">\(\Delta Y\)</span>とおくと、次のようになる。</p>
+<p><span class="math display">\[
+\Delta Y = \beta_1 \left[\log(X + \Delta X) - \log(X)\right]
+\]</span></p>
+<p><span class="math inline">\(\Delta X\)</span>が小さいとき、<span class="math inline">\(\log(X + \Delta X) - \log(X)\)</span>は<span class="math inline">\(\Delta X / X\)</span>で近似できる。したがって、次の関係が得られる。</p>
+<p><span class="math display">\[
+\Delta Y \approx \beta_1 \frac{\Delta X}{X}
+\]</span></p>
+<p><span class="math inline">\(\Delta X / X\)</span>は<span class="math inline">\(X\)</span>の変化率である。<span class="math inline">\(X\)</span>が1%増えると<span class="math inline">\(\Delta X / X = 0.01\)</span>であり、<span class="math inline">\(Y\)</span>は<span class="math inline">\(0.01 \times \beta_1\)</span>だけ変化する。また、<span class="math inline">\(\Delta X\)</span>が同じでも、<span class="math inline">\(X\)</span>が大きいほど<span class="math inline">\(\Delta X / X\)</span>は小さくなり、<span class="math inline">\(Y\)</span>への影響も小さくなる。線形・対数モデルは、1.で述べた逓減する関係を表している。</p>
+<p>推定結果に当てはめると、前年末のBE/MEが1%高い企業は、当年の超過リターンが平均的に約0.00093、すなわち約0.09%ポイント高い。BE/MEが10%高ければ、約0.9%ポイント高い。</p>
+</section>
+<section id="対数をとるモデルの読み方" class="level3">
+<h3 class="anchored" data-anchor-id="対数をとるモデルの読み方">3. 対数をとるモデルの読み方</h3>
+<p>ここでは、どの変数の対数をとるかによって、係数の読み方がどう変わるかを整理する。説明変数だけでなく、被説明変数の対数をとるモデルも、会計・ファイナンスの実証分析ではよく用いられる。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>モデル</th>
+<th>式</th>
+<th><span class="math inline">\(\beta_1\)</span>の解釈</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>線形</td>
+<td><span class="math inline">\(Y=\beta_0+\beta_1X\)</span></td>
+<td><span class="math inline">\(X\)</span>が1増えると、<span class="math inline">\(Y\)</span>は<span class="math inline">\(\beta_1\)</span>変化する</td>
+</tr>
+<tr class="even">
+<td>線形・対数</td>
+<td><span class="math inline">\(Y=\beta_0+\beta_1\log(X)\)</span></td>
+<td><span class="math inline">\(X\)</span>が1%増えると、<span class="math inline">\(Y\)</span>は<span class="math inline">\(0.01\beta_1\)</span>変化する</td>
+</tr>
+<tr class="odd">
+<td>対数・線形</td>
+<td><span class="math inline">\(\log(Y)=\beta_0+\beta_1X\)</span></td>
+<td><span class="math inline">\(X\)</span>が1増えると、<span class="math inline">\(Y\)</span>は約<span class="math inline">\(100\beta_1\)</span>%変化する</td>
+</tr>
+<tr class="even">
+<td>対数・対数</td>
+<td><span class="math inline">\(\log(Y)=\beta_0+\beta_1\log(X)\)</span></td>
+<td><span class="math inline">\(X\)</span>が1%増えると、<span class="math inline">\(Y\)</span>は約<span class="math inline">\(\beta_1\)</span>%変化する</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../lessons/13/index.html" class="pagination-link" aria-label="第13回：株式データ分析 III">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">第13回：株式データ分析 III</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../lessons/15/index.html" class="pagination-link" aria-label="第15回：最終レポート">
+        <span class="nav-page-text">第15回：最終レポート</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
