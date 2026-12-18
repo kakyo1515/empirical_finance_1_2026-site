@@ -639,7 +639,7 @@ ROE_t = RNOA_t + FLEV_{t-1}\times(RNOA_t - NBC_t), \qquad RNOA_t = PM_t \times A
 </section>
 <section id="問4回帰分析" class="level3">
 <h3 class="anchored" data-anchor-id="問4回帰分析">問4．回帰分析</h3>
-<p>ここでは、規模とリターンの関係を回帰モデルで推定する。次の二つのモデルを<code>lm()</code>で推定し、<code>tidy()</code>と<code>glance()</code>で結果を整理しなさい。</p>
+<p>ここでは、規模とリターンの関係を回帰モデルで推定する。第14回と同じく、問1で作成したデータから2016年の観測だけを取り出し、次の二つのモデルを<code>lm()</code>で推定し、<code>tidy()</code>と<code>glance()</code>で結果を整理しなさい。</p>
 <p><span class="math display">\[
 \text{モデル1：}\quad R^e_{i,t} = \beta_0 + \beta_1\, ME_{i,t-1} + \varepsilon_{i,t}
 \]</span></p>
@@ -651,7 +651,7 @@ ROE_t = RNOA_t + FLEV_{t-1}\times(RNOA_t - NBC_t), \qquad RNOA_t = PM_t \times A
 <li>各モデルについて、傾き<span class="math inline">\(\beta_1\)</span>が0であるという帰無仮説が有意水準5%で棄却されるかを答えなさい。</li>
 <li>モデル2の傾きを、第14回の線形・対数モデルの読み方に従って、「前年末の時価総額が1%大きい企業は、超過リターンが平均して約○%ポイント低い（高い）」の形で解釈しなさい。</li>
 <li>二つのモデルの<span class="math inline">\(R^2\)</span>を比べ、どちらのモデルがデータによく当てはまるかと、その理由を説明しなさい。</li>
-<li>第14回と同じ手順で、前年末のBE/MEを説明変数とする線形・対数モデルを推定しなさい。モデル2と並べて、傾き、t値、p値、<span class="math inline">\(R^2\)</span>、観測数を一つの表にまとめなさい。</li>
+<li>第14回と同じ手順で、2016年の観測について、前年末のBE/MEを説明変数とする線形・対数モデルを推定しなさい。モデル2と並べて、傾き、t値、p値、<span class="math inline">\(R^2\)</span>、観測数を一つの表にまとめなさい。</li>
 </ol>
 </section>
 <section id="問5考察-1" class="level3">

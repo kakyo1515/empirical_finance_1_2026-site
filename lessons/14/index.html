@@ -292,7 +292,7 @@ window.Quarto = {
   <li><a href="#回帰モデルと最小二乗法" id="toc-回帰モデルと最小二乗法" class="nav-link" data-scroll-target="#回帰モデルと最小二乗法">3. 回帰モデルと最小二乗法</a></li>
   <li><a href="#係数の検定" id="toc-係数の検定" class="nav-link" data-scroll-target="#係数の検定">4. 係数の検定</a></li>
   <li><a href="#決定係数" id="toc-決定係数" class="nav-link" data-scroll-target="#決定係数">5. 決定係数</a></li>
-  <li><a href="#全サンプルでの推定" id="toc-全サンプルでの推定" class="nav-link" data-scroll-target="#全サンプルでの推定">6. 全サンプルでの推定</a></li>
+  <li><a href="#年の全企業での推定" id="toc-年の全企業での推定" class="nav-link" data-scroll-target="#年の全企業での推定">6. 2016年の全企業での推定</a></li>
   </ul></li>
   <li><a href="#chapter-2対数回帰モデル" id="toc-chapter-2対数回帰モデル" class="nav-link" data-scroll-target="#chapter-2対数回帰モデル">Chapter 2｜対数回帰モデル</a>
   <ul class="collapse">
@@ -357,7 +357,7 @@ window.Quarto = {
 </section>
 <section id="chapter-1線形回帰モデル" class="level2">
 <h2 class="anchored" data-anchor-id="chapter-1線形回帰モデル">Chapter 1｜線形回帰モデル</h2>
-<p>本章では、前年末の簿価時価比率と当年の超過リターンを例に、二つの変数の関係を直線で表す線形回帰モデルを学ぶ。まず8社の小さな標本で考え方と推定結果の読み方を確かめ、最後に全サンプルで同じ回帰を推定する。</p>
+<p>本章では、前年末の簿価時価比率と当年の超過リターンを例に、二つの変数の関係を直線で表す線形回帰モデルを学ぶ。まず8社の小さな標本で考え方と推定結果の読み方を確かめ、最後に2016年の全企業で同じ回帰を推定する。</p>
 <section id="簿価時価比率とリターン" class="level3">
 <h3 class="anchored" data-anchor-id="簿価時価比率とリターン">1. 簿価時価比率とリターン</h3>
 <p>まず、分析に使う変数として、前年末の簿価時価比率を作成する。<strong>簿価時価比率</strong>（BE/ME）は、株主資本の簿価<code>BE</code>を時価総額<code>ME</code>で割った値である。BE/MEが高い株式は、会計上の純資産に比べて株価が割安であり、<strong>バリュー株</strong>と呼ばれる。FamaとFrench（1992）は、1963～1990年の米国株式を対象に、毎年、BE/MEの大きさで株式を10のグループに分け、グループごとに翌年の月次リターンの平均を比べた。BE/MEが最も低いグループの平均リターンは月0.30%であったのに対し、最も高いグループでは月1.83%であり、BE/MEが高いグループほど平均リターンが高かった。この現象は<strong>バリュー効果</strong>と呼ばれ、日本の株式市場でも確認されている（Chan, Hamao and Lakonishok, 1991）。FamaとFrench（1993）は、この結果をもとに、BE/MEを株式リターンを説明する要因の一つとして取り入れた3ファクター・モデルを提案した。</p>
@@ -546,42 +546,43 @@ Coefficients:
 <p><code>r.squared</code>は<strong>決定係数</strong><span class="math inline">\(R^2\)</span>であり、被説明変数の変動のうち、モデルで説明できる割合を表す。0から1の値をとり、1に近いほど当てはまりがよい。<code>adj.r.squared</code>は、説明変数の数を考慮して調整した<strong>自由度調整済み決定係数</strong>、<code>nobs</code>は観測数である。</p>
 <p>ここでは<span class="math inline">\(R^2\)</span>は約0.12であり、超過リターンの変動の約12%をBE/MEで説明している。自由度調整済み決定係数は負となり、8社のデータではモデルの当てはまりはよくない。</p>
 </section>
-<section id="全サンプルでの推定" class="level3">
-<h3 class="anchored" data-anchor-id="全サンプルでの推定">6. 全サンプルでの推定</h3>
-<p>8社のデータでは、BE/MEとリターンに関係があるとはいえなかった。ここでは、全企業・全年の観測を使って同じ回帰を推定し、8社のときの結果と比べる。</p>
+<section id="年の全企業での推定" class="level3">
+<h3 class="anchored" data-anchor-id="年の全企業での推定">6. 2016年の全企業での推定</h3>
+<p>8社のデータでは、BE/MEとリターンに関係があるとはいえなかった。ここでは、8社と同じ2016年について、全企業の観測を使って同じ回帰を推定し、8社のときの結果と比べる。</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>full_sample <span class="ot">&lt;-</span> regression_data <span class="sc">|&gt;</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(Re, lagged_BEME) <span class="co"># 回帰に使う列が欠損した行を除く</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(full_sample)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>sample_2016 <span class="ot">&lt;-</span> regression_data <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">2016</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(Re, lagged_BEME) <span class="co"># 回帰に使う列が欠損した行を除く</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(sample_2016)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 6404</code></pre>
+<pre><code>[1] 1240</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>full_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Re <span class="sc">~</span> lagged_BEME, <span class="at">data =</span> full_sample)</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(full_model)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>model_2016 <span class="ot">&lt;-</span> <span class="fu">lm</span>(Re <span class="sc">~</span> lagged_BEME, <span class="at">data =</span> sample_2016)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(model_2016)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 5
-  term        estimate std.error statistic  p.value
-  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
-1 (Intercept)   0.0222   0.00900      2.47 1.36e- 2
-2 lagged_BEME   0.0978   0.00707     13.8  7.57e-43</code></pre>
+  term        estimate std.error statistic      p.value
+  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;        &lt;dbl&gt;
+1 (Intercept)   0.0587    0.0166      3.55 0.000402    
+2 lagged_BEME   0.0701    0.0123      5.70 0.0000000147</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glance</span>(full_model) <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glance</span>(model_2016) <span class="sc">|&gt;</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(r.squared, adj.r.squared, nobs)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 3
   r.squared adj.r.squared  nobs
       &lt;dbl&gt;         &lt;dbl&gt; &lt;int&gt;
-1    0.0290        0.0288  6404</code></pre>
+1    0.0256        0.0248  1240</code></pre>
 </div>
 </div>
-<p>観測数は6,404である。傾きの推定値は約0.098、t値は約13.8であり、p値はほぼ0である。前年末のBE/MEが高い企業ほど当年の超過リターンが高いという関係は、有意水準1%でも0と区別できる。</p>
-<p>傾きの標準誤差は、8社のときの約0.084から約0.007へ小さくなった。傾きが0という帰無仮説に対するt値は、次の式で計算される。</p>
+<p>観測数は1,240である。傾きの推定値は約0.070、t値は約5.7であり、p値はほぼ0である。前年末のBE/MEが高い企業ほど当年の超過リターンが高いという関係は、有意水準1%でも0と区別できる。<span class="math inline">\(R^2\)</span>は約0.026であり、超過リターンの変動のうちBE/MEで説明できる部分は小さい。</p>
+<p>傾きの標準誤差は、8社のときの約0.084から約0.012へ小さくなった。傾きが0という帰無仮説に対するt値は、次の式で計算される。</p>
 <p><span class="math display">\[
 t = \frac{\hat\beta_1 - 0}{\sqrt{\hat\sigma^2 \big/ \left((n-1)\, s_X^2\right)}}
 \]</span></p>
 <p><span class="math inline">\(\hat\beta_1\)</span>は傾きの推定値、<span class="math inline">\(\hat\sigma^2\)</span>は残差の分散、<span class="math inline">\(n\)</span>は観測数、<span class="math inline">\(s_X^2\)</span>は説明変数（BE/ME）の標本分散であり、分母が傾きの標準誤差である。第13回のt値の式<span class="math inline">\((\bar{x} - \mu_0)/\sqrt{s^2/n}\)</span>と同じく、観測数<span class="math inline">\(n\)</span>が分母の中で分散を割っているため、観測数が多いほど標準誤差は小さくなる。同じ程度の傾きでも、観測数が多ければt値は大きくなり、0との違いを判断できる。</p>
-<p>全サンプルの結果を踏まえると、8社で有意でなかったのは、観測数が少なく標準誤差が大きかったためと考えられる。観測数が少ないと、実際には関係があっても有意にならないことがある。関係の有無は、十分な観測数のデータで判断する。</p>
+<p>2016年の全企業の結果を踏まえると、8社で有意でなかったのは、観測数が少なく標準誤差が大きかったためと考えられる。観測数が少ないと、実際には関係があっても有意にならないことがある。関係の有無は、十分な観測数のデータで判断する。</p>
 <p>一方、<span class="math inline">\(R^2\)</span>は約0.03にとどまる。BE/MEは平均的なリターンの違いを説明するが、個々の企業のリターンの変動の大部分は説明できない。係数が有意であることと、モデルの当てはまりがよいことは、別の問題である。</p>
 </section>
 </section>
@@ -595,31 +596,31 @@ t = \frac{\hat\beta_1 - 0}{\sqrt{\hat\sigma^2 \big/ \left((n-1)\, s_X^2\right)}}
 <p><span class="math display">\[
 Y_i = \beta_0 + \beta_1 \log(X_i) + \varepsilon_i
 \]</span></p>
-<p>BE/MEとリターンの関係にこのモデルを用いる理由を考えるため、まず、全サンプルのBE/MEの分布を確認する。</p>
+<p>BE/MEとリターンの関係にこのモデルを用いる理由を考えるため、まず、2016年の全企業のBE/MEの分布を確認する。</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(full_sample<span class="sc">$</span>lagged_BEME)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(sample_2016<span class="sc">$</span>lagged_BEME)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-0.04775 0.60263 0.94991 1.08617 1.42086 4.67614 </code></pre>
+0.04775 0.69106 1.03813 1.17362 1.54520 3.87693 </code></pre>
 </div>
 </div>
-<p>BE/MEは0.05から4.68まで広がり、平均が中央値を上回る右に裾の長い分布である。BE/MEが0.5の企業と4.5の企業とで、BE/MEが1上がったときの超過リターンの上昇幅が同じであるとは考えにくい。BE/MEがすでに高いバリュー株では、BE/MEがさらに1上がっても、リターンへの影響は小さくなると考えるのが自然である。すなわち、<span class="math inline">\(X_i\)</span>が大きくなるほど、<span class="math inline">\(X_i\)</span>が<span class="math inline">\(Y_i\)</span>に及ぼす影響は逓減する。このため、BE/MEとリターンの関係の分析では、線形・対数モデルがよく用いられる。第7回で売上高の対数をとったように、値の幅が大きい正の変数では、対数をとることが多い。</p>
+<p>BE/MEは0.05から3.88まで広がり、平均が中央値を上回る右に裾の長い分布である。BE/MEが0.5の企業と3.5の企業とで、BE/MEが1上がったときの超過リターンの上昇幅が同じであるとは考えにくい。BE/MEがすでに高いバリュー株では、BE/MEがさらに1上がっても、リターンへの影響は小さくなると考えるのが自然である。すなわち、<span class="math inline">\(X_i\)</span>が大きくなるほど、<span class="math inline">\(X_i\)</span>が<span class="math inline">\(Y_i\)</span>に及ぼす影響は逓減する。このため、BE/MEとリターンの関係の分析では、線形・対数モデルがよく用いられる。第7回で売上高の対数をとったように、値の幅が大きい正の変数では、対数をとることが多い。</p>
 </section>
 <section id="線形対数モデルの推定" class="level3">
 <h3 class="anchored" data-anchor-id="線形対数モデルの推定">2. 線形・対数モデルの推定</h3>
 <p>ここでは、線形・対数モデルを推定し、傾きの読み方を条件付き期待値から確かめる。</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>log_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Re <span class="sc">~</span> <span class="fu">log</span>(lagged_BEME), <span class="at">data =</span> full_sample) <span class="co"># 説明変数だけ対数をとる</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>log_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Re <span class="sc">~</span> <span class="fu">log</span>(lagged_BEME), <span class="at">data =</span> sample_2016) <span class="co"># 説明変数だけ対数をとる</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(log_model)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 5
-  term             estimate std.error statistic   p.value
-  &lt;chr&gt;               &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
-1 (Intercept)        0.139    0.00476      29.2 9.58e-176
-2 log(lagged_BEME)   0.0931   0.00710      13.1 9.98e- 39</code></pre>
+  term             estimate std.error statistic  p.value
+  &lt;chr&gt;               &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+1 (Intercept)        0.142    0.00813     17.5  2.56e-61
+2 log(lagged_BEME)   0.0745   0.0128       5.81 8.07e- 9</code></pre>
 </div>
 </div>
-<p>傾きの推定値は約0.093である。この係数の意味を考えるため、<span class="math inline">\(X_i = X\)</span>のときと、<span class="math inline">\(X\)</span>から<span class="math inline">\(\Delta X\)</span>だけ増えたときの、<span class="math inline">\(Y_i\)</span>の条件付き期待値を比べる。</p>
+<p>傾きの推定値は約0.075である。この係数の意味を考えるため、<span class="math inline">\(X_i = X\)</span>のときと、<span class="math inline">\(X\)</span>から<span class="math inline">\(\Delta X\)</span>だけ増えたときの、<span class="math inline">\(Y_i\)</span>の条件付き期待値を比べる。</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathrm{E}[Y_i \mid X_i = X] &amp;= \beta_0 + \beta_1 \log(X) \\
@@ -635,7 +636,7 @@ Y_i = \beta_0 + \beta_1 \log(X_i) + \varepsilon_i
 \Delta Y \approx \beta_1 \frac{\Delta X}{X}
 \]</span></p>
 <p><span class="math inline">\(\Delta X / X\)</span>は<span class="math inline">\(X\)</span>の変化率である。<span class="math inline">\(X\)</span>が1%増えると<span class="math inline">\(\Delta X / X = 0.01\)</span>であり、<span class="math inline">\(Y\)</span>は<span class="math inline">\(0.01 \times \beta_1\)</span>だけ変化する。また、<span class="math inline">\(\Delta X\)</span>が同じでも、<span class="math inline">\(X\)</span>が大きいほど<span class="math inline">\(\Delta X / X\)</span>は小さくなり、<span class="math inline">\(Y\)</span>への影響も小さくなる。線形・対数モデルは、1.で述べた逓減する関係を表している。</p>
-<p>推定結果に当てはめると、前年末のBE/MEが1%高い企業は、当年の超過リターンが平均的に約0.00093、すなわち約0.09%ポイント高い。BE/MEが10%高ければ、約0.9%ポイント高い。</p>
+<p>推定結果に当てはめると、前年末のBE/MEが1%高い企業は、当年の超過リターンが平均的に約0.00075、すなわち約0.075%ポイント高い。BE/MEが10%高ければ、約0.75%ポイント高い。</p>
 </section>
 <section id="対数をとるモデルの読み方" class="level3">
 <h3 class="anchored" data-anchor-id="対数をとるモデルの読み方">3. 対数をとるモデルの読み方</h3>
