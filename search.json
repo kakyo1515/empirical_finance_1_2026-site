@@ -914,7 +914,7 @@
     "href": "lessons/14/index.html#作業の準備",
     "title": "第14回：株式データ分析 IV",
     "section": "作業の準備",
-    "text": "作業の準備\n前回は、一つの変数の平均が0と異なるかを検定した。今回は、二つの変数の関係を線形回帰で調べる。例として、簿価時価比率が高い企業ほど、その後のリターンが高いかを検証する。まず、次の手順で作業の準備をする。\n\nempirical_finance.Rprojを開く。\nRスクリプトを新規作成し、script/lesson14.Rとして保存する。\n今回は、第13回でoutputフォルダに保存したannual-data.csvを読み込む。保存していない場合は、annual-data.csv をダウンロードをクリックし、outputフォルダに保存する。\n\nbroomは、回帰などの推定結果を、tidyverseで扱いやすい表に変換するパッケージである。未導入の場合は、Consoleで一度インストールする。\n\ninstall.packages(\"broom\")\n\nRスクリプトでは、パッケージと第13回のデータを読み込む。\n\nlibrary(tidyverse)\nlibrary(broom) # 回帰の推定結果を表に整理する\n\n\nannual_data &lt;- read_csv(\"output/annual-data.csv\")",
+    "text": "作業の準備\n前回は、一つの変数の平均が0と異なるかを検定した。今回は、二つの変数の関係を線形回帰で調べる。例として、簿価時価比率が高い企業ほど、その後のリターンが高いかを検証する。まず、次の手順で作業の準備をする。\n\nempirical_finance.Rprojを開く。\nRスクリプトを新規作成し、script/lesson14.Rとして保存する。\n今回は、第13回で作成したannual-data.csvを使う。annual-data.csv をダウンロードをクリックし、Project内のdataフォルダに保存する。\n\nbroomは、回帰などの推定結果を、tidyverseで扱いやすい表に変換するパッケージである。未導入の場合は、Consoleで一度インストールする。\n\ninstall.packages(\"broom\")\n\nRスクリプトでは、パッケージと第13回のデータを読み込む。\n\nlibrary(tidyverse)\nlibrary(broom) # 回帰の推定結果を表に整理する\n\n\nannual_data &lt;- read_csv(\"data/annual-data.csv\")",
     "crumbs": [
       "第14回：株式データ分析 IV"
     ]

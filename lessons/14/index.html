@@ -340,7 +340,7 @@ window.Quarto = {
 <ol type="1">
 <li><code>empirical_finance.Rproj</code>を開く。</li>
 <li>Rスクリプトを新規作成し、<code>script/lesson14.R</code>として保存する。</li>
-<li>今回は、第13回で<code>output</code>フォルダに保存した<code>annual-data.csv</code>を読み込む。保存していない場合は、<a href="../../data/lesson14/annual-data.csv" download="annual-data.csv">annual-data.csv をダウンロード</a>をクリックし、<code>output</code>フォルダに保存する。</li>
+<li>今回は、第13回で作成した<code>annual-data.csv</code>を使う。<a href="../../data/lesson14/annual-data.csv" download="annual-data.csv">annual-data.csv をダウンロード</a>をクリックし、Project内の<code>data</code>フォルダに保存する。</li>
 </ol>
 <p><strong>broom</strong>は、回帰などの推定結果を、tidyverseで扱いやすい表に変換するパッケージである。未導入の場合は、Consoleで一度インストールする。</p>
 <div class="cell">
@@ -352,7 +352,7 @@ window.Quarto = {
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom) <span class="co"># 回帰の推定結果を表に整理する</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>annual_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"output/annual-data.csv"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>annual_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/annual-data.csv"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="chapter-1線形回帰モデル" class="level2">
@@ -425,7 +425,7 @@ window.Quarto = {
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">formula =</span> y <span class="sc">~</span> x, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">colour =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"BE/ME at the end of the previous year"</span>, <span class="at">y =</span> <span class="st">"Excess return"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-beme-small-14" class="quarto-float quarto-figure quarto-figure-center anchored" alt="8社の散布図と回帰直線。点はおおむね右上がりに並び、赤い回帰直線も右上がりである。" data-fig-align="center">
+<div id="fig-beme-small-14" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="8社の散布図と回帰直線。点はおおむね右上がりに並び、赤い回帰直線も右上がりである。">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-beme-small-14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-beme-small-14-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="8社の散布図と回帰直線。点はおおむね右上がりに並び、赤い回帰直線も右上がりである。" width="1120">
